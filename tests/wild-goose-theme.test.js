@@ -115,16 +115,9 @@ describe('wild-goose theme — loop-based raceFormat', () => {
 
 describe('wild-goose theme — distances + assemblies', () => {
   const byId = Object.fromEntries(theme.raceFormat.loops.map(l => [l.id, l]));
-  it('exposes the 2026 race distances (no 30K, no "all")', () => {
+  it('exposes the seven 2027 race distances in chip order (no "all")', () => {
     const ids = theme.raceFormat.distances.map(d => d.id);
-    expect(ids).toContain('10k');
-    expect(ids).toContain('half');
-    expect(ids).toContain('50k');
-    expect(ids).toContain('50m');
-    expect(ids).toContain('100k');
-    expect(ids).toContain('100m');
-    expect(ids).not.toContain('30k');
-    expect(ids).not.toContain('all');
+    expect(ids).toEqual(['10k', 'half', '30k', '50k', '50m', '100k', '100m']);
   });
   it('every distance assembly references valid loop ids only', () => {
     const validIds = new Set(theme.raceFormat.loops.map(l => l.id));
@@ -168,9 +161,20 @@ describe('wild-goose theme — aid + logistics + race day', () => {
     expect(theme.logistics.parking.toLowerCase()).toMatch(/\$5.*cash|cash.*\$5/);
     expect(theme.logistics.shuttle.toLowerCase()).toMatch(/camping/);
   });
-  it('race day is September 2026, multi-day window', () => {
-    expect(theme.raceDay.date).toMatch(/^2026-09/);
-    expect(theme.raceDay.displayDate).toMatch(/Sep 18.*20|18-20.*Sep/i);
+  it('race day is Saturday Sept 18 2027 inside the Fri-Sun Sep 17-19 festival window', () => {
+    expect(theme.raceDay.date).toBe('2027-09-18');
+    expect(theme.raceDay.displayDate).toBe('Fri-Sun, Sep 17-19, 2027');
+  });
+  it('sunrise and sunset are computed for race Saturday at Squatch HQ', () => {
+    expect(theme.raceDay.sunrise).toBe('6:41 AM');
+    expect(theme.raceDay.sunset).toBe('7:01 PM');
+  });
+  it('lists a start time for every distance; the new 30K is flagged TBA', () => {
+    const listed = theme.raceDay.startTimes.map(s => s.distance).sort();
+    const ids = theme.raceFormat.distances.map(d => d.id).sort();
+    expect(listed).toEqual(ids);
+    const thirty = theme.raceDay.startTimes.find(s => s.distance === '30k');
+    expect(thirty.time).toMatch(/TBA/);
   });
 });
 
@@ -199,6 +203,41 @@ describe('wild-goose theme — cross-links', () => {
     ]);
     for (const l of theme.crossLinks) {
       expect(known.has(l.slug)).toBe(true);
+    }
+  });
+});
+
+describe('wild-goose theme — 2027 Wawayanda edition', () => {
+  const loops = Object.fromEntries(theme.raceFormat.loops.map(l => [l.id, l]));
+  const dist = Object.fromEntries(theme.raceFormat.distances.map(d => [d.id, d]));
+  const seq = id => dist[id].assembly.map(s => s.loopId.charAt(0).toUpperCase()).join('');
+
+  it('loop gain comes from the 2027 trail-snapped GPX', () => {
+    expect(loops.pink.elevationGain).toBe(876);
+    expect(loops.blue.elevationGain).toBe(671);
+    expect(loops.checkered.elevationGain).toBe(504);
+  });
+  it('loop miles stay at Sassquad\'s nominal lengths', () => {
+    expect(loops.pink.miles).toBe(7.75);
+    expect(loops.blue.miles).toBe(6.0);
+    expect(loops.checkered.miles).toBe(4.75);
+  });
+  it('the half is labelled 13.1M and the 30K is Pink → Checkered → Blue', () => {
+    expect(dist.half.label).toBe('13.1M');
+    expect(seq('half')).toBe('BP');
+    expect(seq('30k')).toBe('PCB');
+  });
+  it('assemblies match the delivered 2027 race GPX files', () => {
+    expect(seq('10k')).toBe('B');
+    expect(seq('50k')).toBe('PCBPC');
+    expect(seq('50m')).toBe('PCBPCBPB');
+    expect(seq('100k')).toBe('PCBPCBPCBP');
+    expect(seq('100m')).toBe('PCB'.repeat(5) + 'P');
+  });
+  it('every distance gain equals the sum of its loop gains (±1% for seam rounding)', () => {
+    for (const d of theme.raceFormat.distances) {
+      const sum = d.assembly.reduce((s, step) => s + loops[step.loopId].elevationGain, 0);
+      expect(Math.abs(sum - d.runGainFt) / d.runGainFt).toBeLessThan(0.01);
     }
   });
 });

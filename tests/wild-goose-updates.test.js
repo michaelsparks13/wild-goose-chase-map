@@ -20,7 +20,7 @@ describe('wild-goose editorial chrome', () => {
       expect(html).toContain('Wild Goose Trail Festival');
     });
     it('shows the multi-day festival date in the race-day strip', () => {
-      expect(html).toContain('Fri-Sun, Sep 18-20, 2026');
+      expect(html).toContain('Fri-Sun, Sep 17-19, 2027');
     });
     it('points at Sassquad as the host site', () => {
       expect(html).toMatch(/href="https:\/\/www\.sassquadtrailrunning\.com\/wildgoose"/);
@@ -35,13 +35,12 @@ describe('wild-goose editorial chrome', () => {
   });
 
   describe('distance picker (dir-race-tabs)', () => {
-    it('exposes all six 2026 distances and drops the legacy 30k and "all"', () => {
-      // The six loop-based distances. Kids 1M is non-loop and not a tab.
-      for (const dist of ['10K', 'Half Marathon', '50K', '50 Miler', '100K', '100 Miler']) {
+    it('exposes all seven 2027 distances (30K included) and no "all" tab', () => {
+      // The seven loop-based distances. Kids 1M is non-loop and not a tab.
+      for (const dist of ['10K', '13.1M', '30K', '50K', '50 Miler', '100K', '100 Miler']) {
         expect(html).toContain('>' + dist + '<');
       }
-      // Old distances purged
-      expect(html).not.toMatch(/data-race="30k"/);
+      expect(html).toMatch(/data-race="30k"/);
       expect(html).not.toMatch(/data-race="all"/);
     });
     it('default selected tab is the headline distance (50K)', () => {
@@ -326,5 +325,27 @@ describe('wild-goose editorial chrome', () => {
     it('links to falsesummitstudio.com', () => {
       expect(html).toContain('href="https://falsesummitstudio.com"');
     });
+  });
+});
+
+describe('wild-goose 2027 course files', () => {
+  const ids = ['10k', 'half', '30k', '50k', '50m', '100k', '100m', 'pink', 'blue', 'checkered'];
+
+  it('offers ten GPX download cards: seven distances + three loops', () => {
+    const gpxCards = html.match(/class="download-card" href="data\/[^"]+\.gpx"/g) || [];
+    expect(gpxCards).toHaveLength(ids.length);
+    for (const id of ids) {
+      expect(html).toContain(`href="data/${id}.gpx" download="wild-goose-${id}.gpx"`);
+    }
+  });
+  it('publishes every linked GPX next to the page', () => {
+    for (const id of ids) {
+      const gpx = readFileSync(resolve(__dirname, `../dist/maps/wild-goose/data/${id}.gpx`), 'utf-8');
+      expect(gpx).toContain('<trk>');
+      expect(gpx).toContain('Wild Goose 2027');
+    }
+  });
+  it('inlines the 2027 race-day climatology date', () => {
+    expect(html).toContain('"raceDate":"2027-09-18"');
   });
 });

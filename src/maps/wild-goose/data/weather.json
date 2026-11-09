@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-03-31T22:59:25.841Z",
-  "raceDate": "2026-09-19",
+  "fetchedAt": "2026-11-09T21:18:43.441Z",
+  "raceDate": "2027-09-18",
   "dataYears": 15,
   "location": {
     "lat": 41.183,
@@ -8,22 +8,22 @@
   },
   "riskSummary": {
     "heat": {
-      "level": "moderate",
-      "label": "Moderate",
-      "color": "#F9A825",
-      "detail": "71.5°F heat stress"
+      "level": "high",
+      "label": "High",
+      "color": "#FF9800",
+      "detail": "75.1°F heat stress"
     },
     "storm": {
       "level": "low",
       "label": "Low",
       "color": "#4CAF50",
-      "detail": "20% rain chance"
+      "detail": "27% rain chance"
     },
     "air": {
       "level": "low",
       "label": "Good",
       "color": "#4CAF50",
-      "detail": "Avg AQI 46"
+      "detail": "Avg AQI 50"
     },
     "wind": {
       "level": "low",
@@ -33,15 +33,40 @@
     }
   },
   "heatStress": {
-    "estimated": 71.5,
-    "risk": "moderate",
-    "riskColor": "#F9A825",
-    "riskLabel": "Moderate"
+    "estimated": 75.1,
+    "risk": "high",
+    "riskColor": "#FF9800",
+    "riskLabel": "High"
   },
   "dailyAverages": [
     {
-      "date": "2026-09-16",
+      "date": "2027-09-15",
       "dayLabel": "Wed",
+      "isRaceDay": false,
+      "temperature": {
+        "avgHighF": 77,
+        "avgLowF": 54
+      },
+      "humidity": {
+        "avgPct": 70
+      },
+      "wind": {
+        "avgMph": 0.6
+      },
+      "precipProbPct": 7,
+      "aqi": {
+        "avgAQI": 62
+      },
+      "heatStress": {
+        "estimated": 73.4,
+        "risk": "high",
+        "riskColor": "#FF9800",
+        "riskLabel": "High"
+      }
+    },
+    {
+      "date": "2027-09-16",
+      "dayLabel": "Thu",
       "isRaceDay": false,
       "temperature": {
         "avgHighF": 76,
@@ -55,7 +80,7 @@
       },
       "precipProbPct": 13,
       "aqi": {
-        "avgAQI": 46
+        "avgAQI": 54
       },
       "heatStress": {
         "estimated": 72.8,
@@ -65,11 +90,11 @@
       }
     },
     {
-      "date": "2026-09-17",
-      "dayLabel": "Thu",
+      "date": "2027-09-17",
+      "dayLabel": "Fri",
       "isRaceDay": false,
       "temperature": {
-        "avgHighF": 76,
+        "avgHighF": 77,
         "avgLowF": 54
       },
       "humidity": {
@@ -80,22 +105,22 @@
       },
       "precipProbPct": 27,
       "aqi": {
-        "avgAQI": 45
+        "avgAQI": 49
       },
       "heatStress": {
-        "estimated": 72.8,
-        "risk": "moderate",
-        "riskColor": "#F9A825",
-        "riskLabel": "Moderate"
+        "estimated": 73.8,
+        "risk": "high",
+        "riskColor": "#FF9800",
+        "riskLabel": "High"
       }
     },
     {
-      "date": "2026-09-18",
-      "dayLabel": "Fri",
-      "isRaceDay": false,
+      "date": "2027-09-18",
+      "dayLabel": "Sat",
+      "isRaceDay": true,
       "temperature": {
         "avgHighF": 78,
-        "avgLowF": 55
+        "avgLowF": 56
       },
       "humidity": {
         "avgPct": 74
@@ -105,7 +130,7 @@
       },
       "precipProbPct": 27,
       "aqi": {
-        "avgAQI": 47
+        "avgAQI": 50
       },
       "heatStress": {
         "estimated": 75.1,
@@ -115,9 +140,9 @@
       }
     },
     {
-      "date": "2026-09-19",
-      "dayLabel": "Sat",
-      "isRaceDay": true,
+      "date": "2027-09-19",
+      "dayLabel": "Sun",
+      "isRaceDay": false,
       "temperature": {
         "avgHighF": 75,
         "avgLowF": 54
@@ -130,7 +155,7 @@
       },
       "precipProbPct": 20,
       "aqi": {
-        "avgAQI": 46
+        "avgAQI": 49
       },
       "heatStress": {
         "estimated": 71.5,
@@ -140,12 +165,37 @@
       }
     },
     {
-      "date": "2026-09-20",
-      "dayLabel": "Sun",
+      "date": "2027-09-20",
+      "dayLabel": "Mon",
+      "isRaceDay": false,
+      "temperature": {
+        "avgHighF": 75,
+        "avgLowF": 54
+      },
+      "humidity": {
+        "avgPct": 73
+      },
+      "wind": {
+        "avgMph": 0.7
+      },
+      "precipProbPct": 7,
+      "aqi": {
+        "avgAQI": 42
+      },
+      "heatStress": {
+        "estimated": 72.1,
+        "risk": "moderate",
+        "riskColor": "#F9A825",
+        "riskLabel": "Moderate"
+      }
+    },
+    {
+      "date": "2027-09-21",
+      "dayLabel": "Tue",
       "isRaceDay": false,
       "temperature": {
         "avgHighF": 76,
-        "avgLowF": 53
+        "avgLowF": 55
       },
       "humidity": {
         "avgPct": 72
@@ -159,56 +209,6 @@
       },
       "heatStress": {
         "estimated": 72.8,
-        "risk": "moderate",
-        "riskColor": "#F9A825",
-        "riskLabel": "Moderate"
-      }
-    },
-    {
-      "date": "2026-09-21",
-      "dayLabel": "Mon",
-      "isRaceDay": false,
-      "temperature": {
-        "avgHighF": 76,
-        "avgLowF": 54
-      },
-      "humidity": {
-        "avgPct": 72
-      },
-      "wind": {
-        "avgMph": 0.7
-      },
-      "precipProbPct": 7,
-      "aqi": {
-        "avgAQI": 32
-      },
-      "heatStress": {
-        "estimated": 72.8,
-        "risk": "moderate",
-        "riskColor": "#F9A825",
-        "riskLabel": "Moderate"
-      }
-    },
-    {
-      "date": "2026-09-22",
-      "dayLabel": "Tue",
-      "isRaceDay": false,
-      "temperature": {
-        "avgHighF": 76,
-        "avgLowF": 54
-      },
-      "humidity": {
-        "avgPct": 70
-      },
-      "wind": {
-        "avgMph": 0.8
-      },
-      "precipProbPct": 40,
-      "aqi": {
-        "avgAQI": 36
-      },
-      "heatStress": {
-        "estimated": 72.5,
         "risk": "moderate",
         "riskColor": "#F9A825",
         "riskLabel": "Moderate"

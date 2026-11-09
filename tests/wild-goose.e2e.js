@@ -16,7 +16,7 @@ test.describe('Wild Goose Trail Festival — editorial chrome', () => {
     const raceMark = page.locator('.race-mark__name');
     await expect(raceMark).toContainText('Wild Goose Trail Festival');
     const raceDay = page.locator('.race-day-strip');
-    await expect(raceDay).toContainText('Sep 18-20');
+    await expect(raceDay).toContainText('Sep 17-19');
     const credit = page.locator('.studio-credit');
     await expect(credit).toBeVisible();
   });
@@ -50,9 +50,9 @@ test.describe('Wild Goose Trail Festival — editorial chrome', () => {
     await expect(strip).toContainText('No aid on course');
   });
 
-  test('distance picker exposes all six 2026 distances and starts on 50K', async ({ page }) => {
+  test('distance picker exposes all seven 2027 distances and starts on 50K', async ({ page }) => {
     const tabs = page.locator('.dir-race-tab');
-    await expect(tabs).toHaveCount(6);
+    await expect(tabs).toHaveCount(7);
     const active = page.locator('.dir-race-tab.active');
     await expect(active).toHaveAttribute('data-race', '50k');
   });
@@ -433,9 +433,9 @@ test.describe('Wild Goose — mobile (iPhone 11 / 375×812)', () => {
     }
   });
 
-  test('all 6 distance tabs remain reachable', async ({ page }) => {
+  test('all 7 distance tabs remain reachable', async ({ page }) => {
     const tabs = page.locator('.dir-race-tab');
-    await expect(tabs).toHaveCount(6);
+    await expect(tabs).toHaveCount(7);
 
     // Counting the DOM is not enough: the strip used to be a scroller
     // with no affordance, so tabs past the right edge were invisible and
