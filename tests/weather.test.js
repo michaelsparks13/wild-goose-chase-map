@@ -64,7 +64,7 @@ describe('Weather Intelligence', () => {
     it('has required top-level fields', () => {
       const weather = JSON.parse(readFileSync(resolve(__dirname, '../src/maps/wild-goose/data/weather.json'), 'utf-8'));
       expect(weather.fetchedAt).toBeTruthy();
-      expect(weather.raceDate).toBe('2026-09-19');
+      expect(weather.raceDate).toBe('2027-09-18');
       expect(weather.dataYears).toBe(15);
       expect(weather.location).toBeTruthy();
       expect(weather.location.lat).toBeGreaterThan(0);
@@ -83,7 +83,8 @@ describe('Weather Intelligence', () => {
       const weather = JSON.parse(readFileSync(resolve(__dirname, '../src/maps/wild-goose/data/weather.json'), 'utf-8'));
       const raceDays = weather.dailyAverages.filter(d => d.isRaceDay);
       expect(raceDays).toHaveLength(1);
-      expect(raceDays[0].date).toBe('2026-09-19');
+      expect(raceDays[0].date).toBe('2027-09-18');
+      expect(raceDays[0].dayLabel).toBe('Sat');
     });
 
     it('each daily average has required fields', () => {
