@@ -27,18 +27,18 @@ console.log(`Fetching weather for ${config.raceName} at [${lat}, ${lng}]`);
 
 // --- Race date config (per-map overrides) ---
 const RACE_DATES = {
-  'wild-goose': { month: 9, day: 19 },
-  'wild-goose-ringwood': { month: 9, day: 19 },
-  'escarpment': { month: 7, day: 26 },
-  'sleeping-giant': { month: 10, day: 12 },
-  'golden-leaf': { month: 9, day: 27 },
-  'manitous-revenge': { month: 7, day: 19 },
-  'tinman': { month: 6, day: 27 },
-  'gran-fondo-badlands': { month: 7, day: 4 },
-  'pocantico-hills': { month: 11, day: 7 },
-  'adirondack-marathon': { month: 9, day: 27 },
+  'wild-goose': { year: 2027, month: 9, day: 18 },
+  'wild-goose-ringwood': { year: 2026, month: 9, day: 19 },
+  'escarpment': { year: 2026, month: 7, day: 26 },
+  'sleeping-giant': { year: 2026, month: 10, day: 12 },
+  'golden-leaf': { year: 2026, month: 9, day: 27 },
+  'manitous-revenge': { year: 2026, month: 7, day: 19 },
+  'tinman': { year: 2026, month: 6, day: 27 },
+  'gran-fondo-badlands': { year: 2026, month: 7, day: 4 },
+  'pocantico-hills': { year: 2026, month: 11, day: 7 },
+  'adirondack-marathon': { year: 2026, month: 9, day: 27 },
 };
-const raceDate = RACE_DATES[slug] || { month: 9, day: 1 };
+const raceDate = RACE_DATES[slug] || { year: new Date().getFullYear(), month: 9, day: 1 };
 
 // --- Heat Stress Index calculation (Stull 2011 wet bulb approximation) ---
 function estimateHeatStress(tempF, rhPct, solarRadWm2, windMph) {
@@ -88,14 +88,14 @@ function httpGet(url) {
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH_NAMES = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function getTargetDays(raceMonth, raceDay, windowDays) {
+function getTargetDays(raceYear, raceMonth, raceDay, windowDays) {
   const days = [];
   for (let offset = -windowDays; offset <= windowDays; offset++) {
-    const d = new Date(2026, raceMonth - 1, raceDay + offset);
+    const d = new Date(raceYear, raceMonth - 1, raceDay + offset);
     days.push({
       month: d.getMonth() + 1,
       day: d.getDate(),
-      date: `2026-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+      date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
       dayLabel: DAY_NAMES[d.getDay()],
       isRaceDay: offset === 0,
     });
@@ -118,7 +118,7 @@ async function main() {
   const startDate = `${startYear}0101`;
   const endDate = `${currentYear}1231`;
 
-  const targetDays = getTargetDays(raceDate.month, raceDate.day, windowDays);
+  const targetDays = getTargetDays(raceDate.year, raceDate.month, raceDate.day, windowDays);
   console.log(`Race date: ${raceDate.month}/${raceDate.day}, window: ±${windowDays} days (${targetDays.length} days)`);
 
   // --- NASA POWER API (historical temp, humidity, wind, solar) ---
@@ -318,7 +318,7 @@ async function main() {
     },
   };
 
-  const raceDateStr = `2026-${String(raceDate.month).padStart(2, '0')}-${String(raceDate.day).padStart(2, '0')}`;
+  const raceDateStr = `${raceDate.year}-${String(raceDate.month).padStart(2, '0')}-${String(raceDate.day).padStart(2, '0')}`;
 
   // Build output
   const weather = {

@@ -32,7 +32,7 @@ from pathlib import Path
 
 REPO_ROOT      = Path(__file__).resolve().parents[1]
 PIPELINE_PATH  = REPO_ROOT / "turn-by-turn" / "fss_tbt_pipeline.py"
-GPX_DIR        = Path("/Users/Sparks/Documents/false-summit-studio/static-maps/sassquad/wild-goose/gpx")
+GPX_DIR        = Path("/Users/Sparks/Documents/false-summit-studio/static-maps/sassquad/wild-goose/gpx/2027")
 OUTPUT_DATA_DIR = REPO_ROOT / "src" / "maps" / "wild-goose" / "data"
 STAGING_DIR    = Path("/tmp/wild-goose-tbt-staging")
 
@@ -44,19 +44,19 @@ LOOPS = [
         "id":   "pink",
         "race_name": "Wild Goose · Pink Loop",
         "race_slug": "wild_goose_pink",
-        "gpx_path":  GPX_DIR / "wild-goose-pink-loop-775m.gpx",
+        "gpx_path":  GPX_DIR / "wild-goose-2027-loop-pink.gpx",
     },
     {
         "id":   "blue",
         "race_name": "Wild Goose · Blue Loop",
         "race_slug": "wild_goose_blue",
-        "gpx_path":  GPX_DIR / "wild-goose-blue-6m.gpx",
+        "gpx_path":  GPX_DIR / "wild-goose-2027-loop-blue.gpx",
     },
     {
         "id":   "checkered",
         "race_name": "Wild Goose · Checkered Loop",
         "race_slug": "wild_goose_checkered",
-        "gpx_path":  GPX_DIR / "wild-goose-checkered-loop-475m.gpx",
+        "gpx_path":  GPX_DIR / "wild-goose-2027-loop-checkered.gpx",
     },
 ]
 

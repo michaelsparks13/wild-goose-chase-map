@@ -1,5 +1,5 @@
 // wild-goose.js — RaceTheme for the Wild Goose Trail Festival, the
-// Sassquad-produced trail-party at Wawayanda State Park, NJ. Sept 18-20, 2026.
+// Sassquad-produced trail-party at Wawayanda State Park, NJ. Sept 17-19, 2027.
 //
 // Mirrors RaceTheme in ./race-theme.ts with the loop-based extensions:
 // `raceFormat.loops` declares the three named loops (Checkered, Blue,
@@ -87,7 +87,7 @@ module.exports = {
         id: 'checkered',
         displayName: 'Checkered',
         miles: 4.75,
-        elevationGain: 479,
+        elevationGain: 504,
         color: '#1f1d18',
         pattern: 'checkered',
         defaultDirection: 'CW',
@@ -102,7 +102,7 @@ module.exports = {
         id: 'blue',
         displayName: 'Blue',
         miles: 6.0,
-        elevationGain: 600,
+        elevationGain: 671,
         color: '#1E66D0',
         defaultDirection: 'CW',
         cues: [
@@ -117,7 +117,7 @@ module.exports = {
         id: 'pink',
         displayName: 'Pink',
         miles: 7.75,
-        elevationGain: 840,
+        elevationGain: 876,
         color: '#E7338C',
         defaultDirection: 'CW',
         cues: [
@@ -131,15 +131,18 @@ module.exports = {
       },
     ],
 
-    // Distances offered in 2026. Order = chip-strip order. The Kids 1M
-    // is a separate non-loop course on Sunday morning and is captured in
-    // the cartographer notes rather than as a Distance entry.
+    // Distances offered in 2027 (back at Wawayanda after the 2026 Ringwood
+    // edition). Order = chip-strip order. runMiles are Sassquad's nominal
+    // loop sums; runGainFt comes from the 2027 trail-snapped GPX (3DEP 1 m
+    // lidar, 25 m smoothing) served as the download files. The Kids 1M is
+    // a separate non-loop course on Sunday morning and is captured in the
+    // cartographer notes rather than as a Distance entry.
     distances: [
       {
         id: '10k',
         label: '10K',
         runMiles: 6,
-        runGainFt: 600,
+        runGainFt: 671,
         color: '#5D8AA8',
         cutoff: '10h',
         assembly: [
@@ -148,9 +151,9 @@ module.exports = {
       },
       {
         id: 'half',
-        label: 'Half Marathon',
+        label: '13.1M',
         runMiles: 13.75,
-        runGainFt: 1414,
+        runGainFt: 1546,
         color: '#3A6B3F',
         cutoff: '10h',
         assembly: [
@@ -159,10 +162,23 @@ module.exports = {
         ],
       },
       {
+        id: '30k',
+        label: '30K',
+        runMiles: 18.5,
+        runGainFt: 2051,
+        color: '#7E8A3F',
+        cutoff: '10h',
+        assembly: [
+          { loopId: 'pink',      direction: 'CW' },
+          { loopId: 'checkered', direction: 'CW' },
+          { loopId: 'blue',      direction: 'CW' },
+        ],
+      },
+      {
         id: '50k',
         label: '50K',
         runMiles: 31.0,
-        runGainFt: 3238,
+        runGainFt: 3430,
         color: '#D9952F',
         cutoff: '12h',
         assembly: [
@@ -177,25 +193,25 @@ module.exports = {
         id: '50m',
         label: '50 Miler',
         runMiles: 50.75,
-        runGainFt: 5272,
+        runGainFt: 5647,
         color: '#B45A1F',
         cutoff: '36h',
         assembly: [
-          { loopId: 'checkered', direction: 'CW' },
-          { loopId: 'blue',      direction: 'CW' },
           { loopId: 'pink',      direction: 'CW' },
           { loopId: 'checkered', direction: 'CW' },
           { loopId: 'blue',      direction: 'CW' },
           { loopId: 'pink',      direction: 'CW' },
+          { loopId: 'checkered', direction: 'CW' },
           { loopId: 'blue',      direction: 'CW' },
           { loopId: 'pink',      direction: 'CW' },
+          { loopId: 'blue',      direction: 'CW' },
         ],
       },
       {
         id: '100k',
         label: '100K',
-        runMiles: 62.0,
-        runGainFt: 6476,
+        runMiles: 63.25,
+        runGainFt: 7027,
         color: '#A03060',
         cutoff: '36h',
         assembly: [
@@ -204,18 +220,18 @@ module.exports = {
           { loopId: 'blue',      direction: 'CW' },
           { loopId: 'pink',      direction: 'CW' },
           { loopId: 'checkered', direction: 'CW' },
+          { loopId: 'blue',      direction: 'CW' },
           { loopId: 'pink',      direction: 'CW' },
           { loopId: 'checkered', direction: 'CW' },
           { loopId: 'blue',      direction: 'CW' },
           { loopId: 'pink',      direction: 'CW' },
-          { loopId: 'checkered', direction: 'CW' },
         ],
       },
       {
         id: '100m',
         label: '100 Miler',
         runMiles: 100.25,
-        runGainFt: 11239,
+        runGainFt: 11128,
         color: '#3A3A40',
         cutoff: '36h',
         assembly: [
@@ -252,16 +268,17 @@ module.exports = {
   },
 
   raceDay: {
-    date: '2026-09-19',
-    displayDate: 'Fri-Sun, Sep 18-20, 2026',
+    date: '2027-09-18',
+    displayDate: 'Fri-Sun, Sep 17-19, 2027',
     gunTime: '7:00 AM Sat',
-    sunrise: '6:36 AM',
-    sunset:  '7:00 PM',
+    sunrise: '6:41 AM',
+    sunset:  '7:01 PM',
     startTimes: [
       { distance: '100m', time: 'Sat 7:00 AM · 36h cutoff' },
       { distance: '100k', time: 'Sat 7:00 AM · 36h cutoff' },
       { distance: '50m',  time: 'Sat 7:00 AM · 36h cutoff' },
       { distance: '50k',  time: 'Sun 7:00 AM · 12h cutoff' },
+      { distance: '30k',  time: 'Sun · start time TBA · 10h cutoff' },
       { distance: 'half', time: 'Sun 8:00 AM · 10h cutoff' },
       { distance: '10k',  time: 'Sun 8:30 AM · 10h cutoff' },
     ],

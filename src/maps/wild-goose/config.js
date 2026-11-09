@@ -141,7 +141,7 @@ var loopCoordDistances = {};
 // next to the sticky map.
 //
 // Structure:
-//   1. dir-race-tabs — distance picker (10K / Half / 50K / 50M / 100K / 100M)
+//   1. dir-race-tabs — distance picker (10K / 13.1M / 30K / 50K / 50M / 100K / 100M)
 //   2. directions-header — "Loop assembly · 50K"
 //   3. assembly-strip   — chips per loop, with direction arrow
 //   4. directions-list  — current loop's within-loop cues (terrain awareness)
@@ -397,7 +397,7 @@ module.exports = {
   raceName: 'WILD GOOSE TRAIL FESTIVAL',
   themeColor: theme.palette.paper,
   fontFamily: theme.type.bodyStack,
-  subtitle: 'September 18–20, 2026 · <a href="' + theme.identity.hostUrl + '" target="_blank">sassquadtrailrunning.com</a>',
+  subtitle: 'September 17–19, 2027 · <a href="' + theme.identity.hostUrl + '" target="_blank">sassquadtrailrunning.com</a>',
 
   // Editorial chrome consumes --paper / --ink / --race-brand / --font-*
   // from the theme directly (build.js merges them in). The variables
