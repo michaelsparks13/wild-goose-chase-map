@@ -315,6 +315,16 @@ module.exports = {
   cartographerNotes:
     'The festival runs three loops out of Squatch HQ at Wawayanda Lake. Checkered (4.75 mi) is the most runnable — doublewide forest road with rolling micro-climbs. Blue (6 mi) has one awkward wooden bridge with a step-down on the far side, especially treacherous when wet. Pink (7.75 mi) carries the technical sections — rocky stretches, exposed roots, and the narrow wood-plank boardwalks that are single-file and not wheelchair-accessible; trekking poles need to fold for these. NYC and Long Island runners will find Pink technical, Hudson Highlands locals will find it runnable — walk what you would otherwise risk turning an ankle for. Black bears and timber rattlesnakes use these trails too; defer to NJ DEP guidance on encounters. For 50M and longer, pace loop-by-loop, not section-by-section: each loop returns you to Squatch HQ, the only place to refill water, eat real food, and decide whether to keep going. The Kids 1M runs Sunday morning on a separate non-loop course around the lake beach — not mapped here.',
 
+  // Editorial section subtitles for the three .essentials sections. Without
+  // these, build.js falls back to Tinman triathlon copy ("Run leg only",
+  // "Tinman half — Sprint and Olympic", swim/bike timing) — wrong for a loop
+  // trail festival. Mirrors the Ringwood theme, adapted for Wawayanda.
+  editorialCopy: {
+    profileSub: 'One continuous profile across your selected loop assembly — every loop returns to Squatch HQ.',
+    aidSub:     'One aid station: Squatch HQ at Wawayanda Lake. No aid on course — carry water and nutrition between loops.',
+    daySub:     'Sunrise, sunset and cutoffs for race weekend. Everyone must be off the course by 7 PM Sunday.',
+  },
+
   crossLinks: [
     { slug: 'tupper-lake-tinman',  name: 'Tupper Lake Tinman 13.1M',   region: 'Tupper Lake · NY' },
     { slug: 'manitous-revenge',    name: "Manitou's Revenge 54M",       region: 'Catskill Devil’s Path · NY' },
