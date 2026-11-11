@@ -349,3 +349,13 @@ describe('wild-goose 2027 course files', () => {
     expect(html).toContain('"raceDate":"2027-09-18"');
   });
 });
+
+describe('wild-goose essentials copy (no Tinman/triathlon leaks)', () => {
+  it('uses Wild Goose subtitles, not the Tinman fallbacks', () => {
+    expect(html).toContain('Sunrise, sunset and cutoffs for race weekend.');
+    expect(html).toContain('One aid station: Squatch HQ at Wawayanda Lake.');
+    expect(html).not.toMatch(/swim\/bike/i);
+    expect(html).not.toContain('Tinman half');
+    expect(html).not.toContain('>Run leg only<');
+  });
+});
