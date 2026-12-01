@@ -192,23 +192,30 @@
   }
 
   // --- Fetch current weather from Open-Meteo ---
-  function fetchCurrentWeather() {
-    if (!mapCenter) return;
-    var lat = mapCenter[1];
-    var lng = mapCenter[0];
+  // Returns a promise that rejects on any failure so FSSLiveWeather.poll
+  // can back off. A failed refresh keeps the last good reading on screen
+  // (its "Updated N min ago" line shows its age); the placeholder only
+  // appears when no reading has loaded yet.
+  var hasCurrentReading = false;
+  var updatedTicker = null;
+
+  function refreshCurrentConditions() {
     var url = 'https://api.open-meteo.com/v1/forecast' +
-      '?latitude=' + lat + '&longitude=' + lng +
+      '?latitude=' + mapCenter[1] + '&longitude=' + mapCenter[0] +
       '&current=temperature_2m,relative_humidity_2m,apparent_temperature,' +
       'weather_code,wind_speed_10m,wind_direction_10m' +
       '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto';
 
-    fetch(url)
-      .then(function(r) { return r.json(); })
+    return FSSLiveWeather.fetchJson(url)
       .then(function(data) {
-        if (data.current) renderCurrentConditions(data.current);
-        else renderCurrentError();
+        if (!data || !data.current) throw new Error('No current conditions in response');
+        renderCurrentConditions(data.current);
+        hasCurrentReading = true;
       })
-      .catch(function() { renderCurrentError(); });
+      .catch(function(err) {
+        if (!hasCurrentReading) renderCurrentUnavailable();
+        throw err;
+      });
   }
 
   // --- WMO code to SVG icon for current conditions ---
@@ -255,11 +262,13 @@
       '</div>' +
       '</div>';
 
-    // Update the "updated" timestamp periodically
+    // Age the "updated" line. One ticker for the page's lifetime: each
+    // refresh re-renders the card, so clear the previous ticker first.
     var updatedEl = container.querySelector('.weather-current-updated');
+    clearInterval(updatedTicker);
     if (updatedEl) {
       var startTime = Date.now();
-      setInterval(function() {
+      updatedTicker = setInterval(function() {
         var mins = Math.round((Date.now() - startTime) / 60000);
         if (mins < 1) updatedEl.textContent = 'Updated just now';
         else updatedEl.textContent = 'Updated ' + mins + ' min ago';
@@ -267,29 +276,29 @@
     }
   }
 
-  function renderCurrentError() {
+  // No pulsing live dot here: nothing is live.
+  function renderCurrentUnavailable() {
     var container = document.getElementById('weatherCurrent');
     if (!container) return;
     container.innerHTML = '<div class="weather-current-section">' +
-      '<div class="weather-current-title"><span class="live-dot"></span>Current Conditions at Course</div>' +
-      '<div class="weather-current-error">Current conditions unavailable</div>' +
+      '<div class="weather-current-title">Current Conditions at Course</div>' +
+      '<div class="weather-current-error">Live conditions unavailable</div>' +
       '</div>';
   }
 
   // --- Radar mini-map in weather panel via RainViewer ---
+  // The radar tile source is only added once this metadata call succeeds,
+  // so a RainViewer outage never fires tile requests at all.
   function fetchRadarTimestamps() {
-    fetch('https://api.rainviewer.com/public/weather-maps.json')
-      .then(function(r) { return r.json(); })
+    FSSLiveWeather.fetchJson('https://api.rainviewer.com/public/weather-maps.json')
       .then(function(data) {
-        if (data.radar && data.radar.past && data.radar.past.length) {
+        if (data && data.radar && data.radar.past && data.radar.past.length) {
           renderRadarMap(data);
         } else {
           renderRadarError();
         }
       })
-      .catch(function() {
-        renderRadarError();
-      });
+      .catch(renderRadarError);
   }
 
   // Build the radar only once its panel nears the viewport. The mini-map
@@ -400,7 +409,6 @@
       var radarCanvas = radarMap.getCanvas();
       if (radarCanvas) radarCanvas.setAttribute('aria-label', 'Weather radar map');
     } catch (e) {
-      console.warn('Radar map init failed:', e);
       renderRadarError();
     }
   }
@@ -435,9 +443,8 @@
   renderRiskCards();
   renderDailyAverages();
   renderExplainer();
-  fetchCurrentWeather();
+  // Current conditions refresh every 10 minutes, backing off to hourly
+  // while Open-Meteo is failing.
+  if (mapCenter) FSSLiveWeather.poll(refreshCurrentConditions);
   initRadarWhenNear();
-
-  // Refresh current weather every 10 minutes
-  setInterval(fetchCurrentWeather, 600000);
 })();

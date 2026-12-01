@@ -143,6 +143,8 @@
   }
 
   // ─── 5. Top-bar weather widget ──────────────────────────────────────
+  // One-shot (the weather panel owns polling). On any failure the whole
+  // cell hides — a compact top bar has no room for a placeholder line.
   function wireWeatherWidget() {
     var widget = document.getElementById('rdsWeather');
     if (!widget) return;
@@ -158,8 +160,7 @@
       + '&longitude=' + lng
       + '&current=temperature_2m,weather_code,wind_speed_10m'
       + '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto';
-    fetch(url, { cache: 'force-cache' })
-      .then(function(r) { return r.ok ? r.json() : Promise.reject(); })
+    FSSLiveWeather.fetchJson(url, { cache: 'force-cache' })
       .then(function(j) {
         var c = j && j.current;
         if (!c || typeof c.temperature_2m !== 'number') return hide();

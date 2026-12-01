@@ -156,7 +156,7 @@ describe('Weather Intelligence', () => {
     });
 
     it('contains runtime weather fetch code', () => {
-      expect(wildGooseHtml).toContain('fetchCurrentWeather');
+      expect(wildGooseHtml).toContain('FSSLiveWeather.poll(refreshCurrentConditions)');
     });
 
     it('contains radar integration', () => {

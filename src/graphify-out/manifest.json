@@ -1,0 +1,590 @@
+{
+  "ar/ar-capabilities.js": {
+    "mtime": 1783534825.6155467,
+    "seen": 1790862178.3827672,
+    "ast_hash": "d3189cfe6a1ee109d8aaa1c3c8644c70",
+    "semantic_hash": "d3189cfe6a1ee109d8aaa1c3c8644c70"
+  },
+  "ar/ar-viewer.js": {
+    "mtime": 1783534825.616558,
+    "seen": 1790862178.3827689,
+    "ast_hash": "ac5959ea42b8df05d9d88b67fae92af4",
+    "semantic_hash": "ac5959ea42b8df05d9d88b67fae92af4"
+  },
+  "maps/adirondack-marathon/config.js": {
+    "mtime": 1790862774.7025204,
+    "seen": 1790862796.352555,
+    "ast_hash": "e91b0b5e0bca21c46be7e811dd888b66",
+    "semantic_hash": ""
+  },
+  "maps/adirondack-marathon/data/half-marathon-profile.json": {
+    "mtime": 1780969929.771269,
+    "seen": 1790862178.382771,
+    "ast_hash": "d792b1c45a50150a30e8ca21bc58a782",
+    "semantic_hash": "d792b1c45a50150a30e8ca21bc58a782"
+  },
+  "maps/adirondack-marathon/data/marathon-profile.json": {
+    "mtime": 1780969929.7719672,
+    "seen": 1790862178.382771,
+    "ast_hash": "cc9390fc5ff95ca7e185c97b5ae799c5",
+    "semantic_hash": "cc9390fc5ff95ca7e185c97b5ae799c5"
+  },
+  "maps/adirondack-marathon/data/weather.json": {
+    "mtime": 1780969929.7729151,
+    "seen": 1790862178.382772,
+    "ast_hash": "f0d3697afba1d007b61bc4faa16f4742",
+    "semantic_hash": "f0d3697afba1d007b61bc4faa16f4742"
+  },
+  "maps/adirondack-marathon/override.js": {
+    "mtime": 1790862774.7039652,
+    "seen": 1790862796.352559,
+    "ast_hash": "1ecd518392a885ac20597dfb53934159",
+    "semantic_hash": ""
+  },
+  "maps/escarpment/config.js": {
+    "mtime": 1771358375.2558775,
+    "seen": 1790862178.3827798,
+    "ast_hash": "09a9a45b9bce173975629ef56e33deb0",
+    "semantic_hash": "09a9a45b9bce173975629ef56e33deb0"
+  },
+  "maps/escarpment/data/ar/ar-meta.json": {
+    "mtime": 1783534825.6168768,
+    "seen": 1790862178.382781,
+    "ast_hash": "08e3141b17cd8ac1b17498db8036645b",
+    "semantic_hash": "08e3141b17cd8ac1b17498db8036645b"
+  },
+  "maps/escarpment/data/coords.json": {
+    "mtime": 1771358375.256256,
+    "seen": 1790862178.382782,
+    "ast_hash": "bed9b5d766cd923704d28df0c39e8ba5",
+    "semantic_hash": "bed9b5d766cd923704d28df0c39e8ba5"
+  },
+  "maps/escarpment/data/course.json": {
+    "mtime": 1771358375.256642,
+    "seen": 1790862178.382783,
+    "ast_hash": "7cfb6d66e7263429adb19be7e3352433",
+    "semantic_hash": "7cfb6d66e7263429adb19be7e3352433"
+  },
+  "maps/escarpment/data/elevations.json": {
+    "mtime": 1771358375.2569294,
+    "seen": 1790862178.382783,
+    "ast_hash": "da5a168c3ec601441b17e2cafe1a25df",
+    "semantic_hash": "da5a168c3ec601441b17e2cafe1a25df"
+  },
+  "maps/golden-leaf/config.js": {
+    "mtime": 1771681383.5363348,
+    "seen": 1790862178.382784,
+    "ast_hash": "e24b71e9b91ca9f65d43a5f802bd7146",
+    "semantic_hash": "e24b71e9b91ca9f65d43a5f802bd7146"
+  },
+  "maps/golden-leaf/data/ar/ar-meta.json": {
+    "mtime": 1783534825.6430864,
+    "seen": 1790862178.382784,
+    "ast_hash": "71d3932403a094d63444452c8fbf9b24",
+    "semantic_hash": "71d3932403a094d63444452c8fbf9b24"
+  },
+  "maps/golden-leaf/data/coords.json": {
+    "mtime": 1771681383.5365386,
+    "seen": 1790862178.382785,
+    "ast_hash": "fc900fb30d8d90b5399197a75753cfa6",
+    "semantic_hash": "fc900fb30d8d90b5399197a75753cfa6"
+  },
+  "maps/golden-leaf/data/elevations.json": {
+    "mtime": 1771681383.5372224,
+    "seen": 1790862178.382786,
+    "ast_hash": "17e4dd72a7d7b299c61f07767c94123b",
+    "semantic_hash": "17e4dd72a7d7b299c61f07767c94123b"
+  },
+  "maps/gran-fondo-badlands/config.js": {
+    "mtime": 1778939699.3431013,
+    "seen": 1790862178.382786,
+    "ast_hash": "81ba5bc117f47c96ffb4627804f976ca",
+    "semantic_hash": "81ba5bc117f47c96ffb4627804f976ca"
+  },
+  "maps/gran-fondo-badlands/data/brontosaurus-profile.json": {
+    "mtime": 1778938196.2598064,
+    "seen": 1790862178.382787,
+    "ast_hash": "ad1757dcf5c734cdadb89915d833cca2",
+    "semantic_hash": "ad1757dcf5c734cdadb89915d833cca2"
+  },
+  "maps/gran-fondo-badlands/data/streetview.json": {
+    "mtime": 1778940948.7639446,
+    "seen": 1790862178.382787,
+    "ast_hash": "eecde0c201a691dc876d26785fe5cb9f",
+    "semantic_hash": "eecde0c201a691dc876d26785fe5cb9f"
+  },
+  "maps/gran-fondo-badlands/data/trex-profile.json": {
+    "mtime": 1778938196.2798862,
+    "seen": 1790862178.3827882,
+    "ast_hash": "d55576a1bf823fc98c025028a9c48143",
+    "semantic_hash": "d55576a1bf823fc98c025028a9c48143"
+  },
+  "maps/gran-fondo-badlands/data/triceratops-profile.json": {
+    "mtime": 1778938196.2830586,
+    "seen": 1790862178.3827882,
+    "ast_hash": "7545687a089bd54c667600fd67ff3091",
+    "semantic_hash": "7545687a089bd54c667600fd67ff3091"
+  },
+  "maps/gran-fondo-badlands/data/velociraptor-profile.json": {
+    "mtime": 1778938196.295852,
+    "seen": 1790862178.3827891,
+    "ast_hash": "7d5cc8ca9c2858ccf1caaa42949d5e6c",
+    "semantic_hash": "7d5cc8ca9c2858ccf1caaa42949d5e6c"
+  },
+  "maps/gran-fondo-badlands/data/weather.json": {
+    "mtime": 1778893025.0042298,
+    "seen": 1790862178.3827899,
+    "ast_hash": "4f56cfb0b5039ce37174682cf1620e13",
+    "semantic_hash": "4f56cfb0b5039ce37174682cf1620e13"
+  },
+  "maps/gran-fondo-badlands/override.js": {
+    "mtime": 1787236410.5142272,
+    "seen": 1790862178.3827899,
+    "ast_hash": "727c42c6d87a3af377497ef0981c028c",
+    "semantic_hash": "727c42c6d87a3af377497ef0981c028c"
+  },
+  "maps/javelina-jundred/config.js": {
+    "mtime": 1771768359.3400226,
+    "seen": 1790862178.3827908,
+    "ast_hash": "0b3fd7483f95eab21404812076be938a",
+    "semantic_hash": "0b3fd7483f95eab21404812076be938a"
+  },
+  "maps/javelina-jundred/data/escondido-profile.json": {
+    "mtime": 1771768359.3403323,
+    "seen": 1790862178.382792,
+    "ast_hash": "214a282ef0a49c45d3f69824189ac475",
+    "semantic_hash": "214a282ef0a49c45d3f69824189ac475"
+  },
+  "maps/javelina-jundred/data/loop1-main-profile.json": {
+    "mtime": 1771768359.3409653,
+    "seen": 1790862178.382792,
+    "ast_hash": "e2caf3c1342f4f577a3f286448d36b64",
+    "semantic_hash": "e2caf3c1342f4f577a3f286448d36b64"
+  },
+  "maps/javelina-jundred/data/standard-profile.json": {
+    "mtime": 1771768359.342079,
+    "seen": 1790862178.382793,
+    "ast_hash": "93f57c68781b1c81de805ebe904cd09a",
+    "semantic_hash": "93f57c68781b1c81de805ebe904cd09a"
+  },
+  "maps/javelina-jundred/override.js": {
+    "mtime": 1787236410.5148702,
+    "seen": 1790862178.382793,
+    "ast_hash": "d12940ae7404f7a8ddd099895c3206e1",
+    "semantic_hash": "d12940ae7404f7a8ddd099895c3206e1"
+  },
+  "maps/manitous-revenge/config.js": {
+    "mtime": 1771635271.2033021,
+    "seen": 1790862178.382794,
+    "ast_hash": "433dfe92f05d75a4a4faa364a1cec48b",
+    "semantic_hash": "433dfe92f05d75a4a4faa364a1cec48b"
+  },
+  "maps/manitous-revenge/data/coords.json": {
+    "mtime": 1771635271.2037396,
+    "seen": 1790862178.382794,
+    "ast_hash": "25eda21c73f02e67b2b10820c04730e9",
+    "semantic_hash": "25eda21c73f02e67b2b10820c04730e9"
+  },
+  "maps/manitous-revenge/data/elevations.json": {
+    "mtime": 1771635271.2040944,
+    "seen": 1790862178.382795,
+    "ast_hash": "9cc24a81b0338ebb2e907d5a31dc393a",
+    "semantic_hash": "9cc24a81b0338ebb2e907d5a31dc393a"
+  },
+  "maps/pocantico-hills/config.js": {
+    "mtime": 1780500417.9866219,
+    "seen": 1790862178.382796,
+    "ast_hash": "54284e1eeced02aa1041ab1d3239fd21",
+    "semantic_hash": "54284e1eeced02aa1041ab1d3239fd21"
+  },
+  "maps/pocantico-hills/data/half-marathon-profile.json": {
+    "mtime": 1779150765.573444,
+    "seen": 1790862178.382796,
+    "ast_hash": "3307c28df2d7fdcc89e18db0a3e3cf7c",
+    "semantic_hash": "3307c28df2d7fdcc89e18db0a3e3cf7c"
+  },
+  "maps/pocantico-hills/data/marathon-profile.json": {
+    "mtime": 1779150765.574855,
+    "seen": 1790862178.382797,
+    "ast_hash": "f256267a09d8e0bf8eb94e04c503328d",
+    "semantic_hash": "f256267a09d8e0bf8eb94e04c503328d"
+  },
+  "maps/pocantico-hills/data/weather.json": {
+    "mtime": 1779150765.576332,
+    "seen": 1790862178.382797,
+    "ast_hash": "cba326283c15723e11371c42204f9631",
+    "semantic_hash": "cba326283c15723e11371c42204f9631"
+  },
+  "maps/pocantico-hills/override.js": {
+    "mtime": 1787236410.5158017,
+    "seen": 1790862178.3827982,
+    "ast_hash": "eb6e092e79b5d3a0c4c4118fc90a7f0c",
+    "semantic_hash": "eb6e092e79b5d3a0c4c4118fc90a7f0c"
+  },
+  "maps/sleeping-giant/config.js": {
+    "mtime": 1771358375.2578585,
+    "seen": 1790862178.3827982,
+    "ast_hash": "ba7ed7ff58c88cbbb21e7629f9d058b4",
+    "semantic_hash": "ba7ed7ff58c88cbbb21e7629f9d058b4"
+  },
+  "maps/sleeping-giant/data/coords.json": {
+    "mtime": 1771358375.258239,
+    "seen": 1790862178.3827991,
+    "ast_hash": "a6867a76894ab3ce77e1b6cf6fa05e6d",
+    "semantic_hash": "a6867a76894ab3ce77e1b6cf6fa05e6d"
+  },
+  "maps/sleeping-giant/data/elevations.json": {
+    "mtime": 1771358375.2586348,
+    "seen": 1790862178.3827999,
+    "ast_hash": "e0dbbcd50737b6ec7cf6e1e75c9b72d7",
+    "semantic_hash": "e0dbbcd50737b6ec7cf6e1e75c9b72d7"
+  },
+  "maps/tupper-lake-tinman/config.js": {
+    "mtime": 1777924269.152909,
+    "seen": 1790862178.3827999,
+    "ast_hash": "58a2d13d3dc4d8c7526dee81233b62a8",
+    "semantic_hash": "58a2d13d3dc4d8c7526dee81233b62a8"
+  },
+  "maps/tupper-lake-tinman/data/aid-stations.json": {
+    "mtime": 1777916681.7142935,
+    "seen": 1790862178.3828008,
+    "ast_hash": "9830695715385c5e52da9ec5b7a3b859",
+    "semantic_hash": "9830695715385c5e52da9ec5b7a3b859"
+  },
+  "maps/tupper-lake-tinman/data/olympic-profile.json": {
+    "mtime": 1777924269.1532483,
+    "seen": 1790862178.3828008,
+    "ast_hash": "e46c57ca1a749ec390bc6a5687192e5d",
+    "semantic_hash": "e46c57ca1a749ec390bc6a5687192e5d"
+  },
+  "maps/tupper-lake-tinman/data/olympic-steps-osrm-detail.json": {
+    "mtime": 1777924269.1535943,
+    "seen": 1790862178.382802,
+    "ast_hash": "224a6a479ed889c6d2d153383677ccb3",
+    "semantic_hash": "224a6a479ed889c6d2d153383677ccb3"
+  },
+  "maps/tupper-lake-tinman/data/olympic-steps.json": {
+    "mtime": 1777924269.1539369,
+    "seen": 1790862178.382803,
+    "ast_hash": "3c112938f35b9b167042af021d72e287",
+    "semantic_hash": "3c112938f35b9b167042af021d72e287"
+  },
+  "maps/tupper-lake-tinman/data/olympic-turnarounds.json": {
+    "mtime": 1777924269.1544244,
+    "seen": 1790862178.382804,
+    "ast_hash": "c43959bb6aa60d4ef734b99159f17433",
+    "semantic_hash": "c43959bb6aa60d4ef734b99159f17433"
+  },
+  "maps/tupper-lake-tinman/data/osm-roads.json": {
+    "mtime": 1777924269.1577291,
+    "seen": 1790862178.382804,
+    "ast_hash": "48d36724285af8ff027990312328b5dd",
+    "semantic_hash": "48d36724285af8ff027990312328b5dd"
+  },
+  "maps/tupper-lake-tinman/data/sprint-profile.json": {
+    "mtime": 1777924269.158108,
+    "seen": 1790862178.382805,
+    "ast_hash": "b42a132d2e7960d5c268d4ec209ded6c",
+    "semantic_hash": "b42a132d2e7960d5c268d4ec209ded6c"
+  },
+  "maps/tupper-lake-tinman/data/sprint-steps-osrm-detail.json": {
+    "mtime": 1777924269.1583526,
+    "seen": 1790862178.382805,
+    "ast_hash": "b8ab680614e055fc21cc1225ee29680d",
+    "semantic_hash": "b8ab680614e055fc21cc1225ee29680d"
+  },
+  "maps/tupper-lake-tinman/data/sprint-steps.json": {
+    "mtime": 1777924269.1585712,
+    "seen": 1790862178.382806,
+    "ast_hash": "2eb4f813ab4a2eca47ed39a8a1a4fd08",
+    "semantic_hash": "2eb4f813ab4a2eca47ed39a8a1a4fd08"
+  },
+  "maps/tupper-lake-tinman/data/sprint-turnarounds.json": {
+    "mtime": 1777924269.1590405,
+    "seen": 1790862178.382806,
+    "ast_hash": "b9ae7ba4c35b5ada4e7b2310f9ba6640",
+    "semantic_hash": "b9ae7ba4c35b5ada4e7b2310f9ba6640"
+  },
+  "maps/tupper-lake-tinman/data/streetview.json": {
+    "mtime": 1777924269.1596458,
+    "seen": 1790862178.382807,
+    "ast_hash": "894b894f60f5baebb1a966841d369a4e",
+    "semantic_hash": "894b894f60f5baebb1a966841d369a4e"
+  },
+  "maps/tupper-lake-tinman/data/tinman-profile.json": {
+    "mtime": 1777924269.1599467,
+    "seen": 1790862178.382807,
+    "ast_hash": "2439348137f04f4f6baa2386af9364af",
+    "semantic_hash": "2439348137f04f4f6baa2386af9364af"
+  },
+  "maps/tupper-lake-tinman/data/tinman-steps-osrm-detail.json": {
+    "mtime": 1777924269.1603768,
+    "seen": 1790862178.382808,
+    "ast_hash": "2f401221538bd3d4888b76f9d90150d4",
+    "semantic_hash": "2f401221538bd3d4888b76f9d90150d4"
+  },
+  "maps/tupper-lake-tinman/data/tinman-steps.json": {
+    "mtime": 1777924269.160829,
+    "seen": 1790862178.3828092,
+    "ast_hash": "de8773da50ee42cfbeb4859cb60c4ae1",
+    "semantic_hash": "de8773da50ee42cfbeb4859cb60c4ae1"
+  },
+  "maps/tupper-lake-tinman/data/tinman-turnarounds.json": {
+    "mtime": 1777924269.1613407,
+    "seen": 1790862178.3828092,
+    "ast_hash": "bde1fd173f6320ecedf6799ab8053d0a",
+    "semantic_hash": "bde1fd173f6320ecedf6799ab8053d0a"
+  },
+  "maps/tupper-lake-tinman/data/weather.json": {
+    "mtime": 1777835474.6581626,
+    "seen": 1790862178.38281,
+    "ast_hash": "f21d98d71683a3a622fc015be466daeb",
+    "semantic_hash": "f21d98d71683a3a622fc015be466daeb"
+  },
+  "maps/tupper-lake-tinman/override.js": {
+    "mtime": 1787236410.5167978,
+    "seen": 1790862178.38281,
+    "ast_hash": "9b9fac6da3083d5679e8aeed5db3672a",
+    "semantic_hash": "9b9fac6da3083d5679e8aeed5db3672a"
+  },
+  "maps/wild-goose-ringwood/config.js": {
+    "mtime": 1782488479.2108517,
+    "seen": 1790862178.3828108,
+    "ast_hash": "f88dadb5080ce501190fd7e952b6ae78",
+    "semantic_hash": "f88dadb5080ce501190fd7e952b6ae78"
+  },
+  "maps/wild-goose-ringwood/data/blue-profile.json": {
+    "mtime": 1782488479.2420588,
+    "seen": 1790862178.3828108,
+    "ast_hash": "12ccf0af08cf9bb1732cd22b3b48460b",
+    "semantic_hash": "12ccf0af08cf9bb1732cd22b3b48460b"
+  },
+  "maps/wild-goose-ringwood/data/checkered-profile.json": {
+    "mtime": 1782488479.2453067,
+    "seen": 1790862178.382812,
+    "ast_hash": "75f15231b76c450be0d45f0b1e980e94",
+    "semantic_hash": "75f15231b76c450be0d45f0b1e980e94"
+  },
+  "maps/wild-goose-ringwood/data/pink-profile.json": {
+    "mtime": 1782488479.2481318,
+    "seen": 1790862178.382812,
+    "ast_hash": "407845b2e7f9949785b795aba5b8b1ee",
+    "semantic_hash": "407845b2e7f9949785b795aba5b8b1ee"
+  },
+  "maps/wild-goose-ringwood/data/weather.json": {
+    "mtime": 1782488479.2511477,
+    "seen": 1790862178.382813,
+    "ast_hash": "6a1864ecea05a5258aa0e373ea3b355c",
+    "semantic_hash": "6a1864ecea05a5258aa0e373ea3b355c"
+  },
+  "maps/wild-goose-ringwood/override.js": {
+    "mtime": 1787236410.5177875,
+    "seen": 1790862178.382813,
+    "ast_hash": "2974dc201eee4ac008afd02c7f40b8ec",
+    "semantic_hash": "2974dc201eee4ac008afd02c7f40b8ec"
+  },
+  "maps/wild-goose/config.js": {
+    "mtime": 1778600641.7980464,
+    "seen": 1790862178.382814,
+    "ast_hash": "27db4c3050423d09018fa23cc024965b",
+    "semantic_hash": "27db4c3050423d09018fa23cc024965b"
+  },
+  "maps/wild-goose/data/blue-profile.json": {
+    "mtime": 1771358375.263109,
+    "seen": 1790862178.382814,
+    "ast_hash": "10510945a8951965cf94f8780d3f4d35",
+    "semantic_hash": "10510945a8951965cf94f8780d3f4d35"
+  },
+  "maps/wild-goose/data/checkered-profile.json": {
+    "mtime": 1771358375.26387,
+    "seen": 1790862178.382815,
+    "ast_hash": "324eefcb272c237ba052f6f31d481be5",
+    "semantic_hash": "324eefcb272c237ba052f6f31d481be5"
+  },
+  "maps/wild-goose/data/pink-profile.json": {
+    "mtime": 1771358375.2651017,
+    "seen": 1790862178.382816,
+    "ast_hash": "f91f0f4016e0fc995e30a29b4b83951f",
+    "semantic_hash": "f91f0f4016e0fc995e30a29b4b83951f"
+  },
+  "maps/wild-goose/data/weather.json": {
+    "mtime": 1775004111.801607,
+    "seen": 1790862178.382816,
+    "ast_hash": "3d0853044f6d511345ec873f1bd910db",
+    "semantic_hash": "3d0853044f6d511345ec873f1bd910db"
+  },
+  "maps/wild-goose/override.js": {
+    "mtime": 1787236410.519013,
+    "seen": 1790862178.382817,
+    "ast_hash": "62050fe45ac499004428b1ec23751d96",
+    "semantic_hash": "62050fe45ac499004428b1ec23751d96"
+  },
+  "shared/coord-helpers.js": {
+    "mtime": 1771358375.268618,
+    "seen": 1790862178.382817,
+    "ast_hash": "836a3fd1d41e3900dc064edb63c70a6c",
+    "semantic_hash": "836a3fd1d41e3900dc064edb63c70a6c"
+  },
+  "shared/editorial-runtime.js": {
+    "mtime": 1778600641.8004212,
+    "seen": 1790862178.382818,
+    "ast_hash": "c3e58dae82c3711f18f479178d78dbc5",
+    "semantic_hash": "c3e58dae82c3711f18f479178d78dbc5"
+  },
+  "shared/elevation-profile.js": {
+    "mtime": 1774993262.8873131,
+    "seen": 1790862178.382818,
+    "ast_hash": "4d9c1de00d7d4427933fa2b6e6075b89",
+    "semantic_hash": "4d9c1de00d7d4427933fa2b6e6075b89"
+  },
+  "shared/embed-modal.js": {
+    "mtime": 1772405607.2745168,
+    "seen": 1790862178.3828192,
+    "ast_hash": "65235fbfcc3bd464c8d1be6fd503a96f",
+    "semantic_hash": "65235fbfcc3bd464c8d1be6fd503a96f"
+  },
+  "shared/embed-params.js": {
+    "mtime": 1772405607.2747853,
+    "seen": 1790862178.3828192,
+    "ast_hash": "61426119bd5a7e5eef73eba5a114151b",
+    "semantic_hash": "61426119bd5a7e5eef73eba5a114151b"
+  },
+  "shared/init.js": {
+    "mtime": 1772405607.2752535,
+    "seen": 1790862178.3828201,
+    "ast_hash": "71bcaccfa0d43595de95be84ae73c32a",
+    "semantic_hash": "71bcaccfa0d43595de95be84ae73c32a"
+  },
+  "shared/map-init.js": {
+    "mtime": 1771358375.2697315,
+    "seen": 1790862178.3828201,
+    "ast_hash": "cd096199591269dbc7fd903c1301378f",
+    "semantic_hash": "cd096199591269dbc7fd903c1301378f"
+  },
+  "shared/map-layers.js": {
+    "mtime": 1787236410.5203013,
+    "seen": 1790862178.382821,
+    "ast_hash": "44687ee9f67bc73a308788dd5e754c6a",
+    "semantic_hash": "44687ee9f67bc73a308788dd5e754c6a"
+  },
+  "shared/map-toggles.js": {
+    "mtime": 1771681383.5378282,
+    "seen": 1790862178.3828218,
+    "ast_hash": "d9df4be538cc3b3ad150b8334cd3bd59",
+    "semantic_hash": "d9df4be538cc3b3ad150b8334cd3bd59"
+  },
+  "shared/pocket-map.js": {
+    "mtime": 1782686544.8245265,
+    "seen": 1790862178.3828218,
+    "ast_hash": "cebf060a94aeb8953ab4e52f38be307f",
+    "semantic_hash": "cebf060a94aeb8953ab4e52f38be307f"
+  },
+  "shared/sim-engine.js": {
+    "mtime": 1771358375.2711263,
+    "seen": 1790862178.382823,
+    "ast_hash": "6e6b9fd54dbe0fd34a6315a63dd20dfe",
+    "semantic_hash": "6e6b9fd54dbe0fd34a6315a63dd20dfe"
+  },
+  "shared/sim-renderers.js": {
+    "mtime": 1771681383.5382411,
+    "seen": 1790862178.382823,
+    "ast_hash": "d157b0a6fa205c572c7cfc3d0a173818",
+    "semantic_hash": "d157b0a6fa205c572c7cfc3d0a173818"
+  },
+  "shared/view-switch.js": {
+    "mtime": 1771358375.271973,
+    "seen": 1790862178.382824,
+    "ast_hash": "6611251cb8c90fa0c3cf0fcbc0796740",
+    "semantic_hash": "6611251cb8c90fa0c3cf0fcbc0796740"
+  },
+  "shared/weather-ui.js": {
+    "mtime": 1787236410.521008,
+    "seen": 1790862178.382824,
+    "ast_hash": "309fb91f9f632e54667666e09fc519e2",
+    "semantic_hash": "309fb91f9f632e54667666e09fc519e2"
+  },
+  "themes/adirondack-marathon.js": {
+    "mtime": 1781026612.5287929,
+    "seen": 1790862178.382825,
+    "ast_hash": "c1b1fd3776d377d10f3e063db49109c5",
+    "semantic_hash": "c1b1fd3776d377d10f3e063db49109c5"
+  },
+  "themes/gran-fondo-badlands.js": {
+    "mtime": 1778939699.3471444,
+    "seen": 1790862178.382825,
+    "ast_hash": "58c6e36daf6d6ac7c99eb66ceaeb4fc3",
+    "semantic_hash": "58c6e36daf6d6ac7c99eb66ceaeb4fc3"
+  },
+  "themes/pocantico-hills.js": {
+    "mtime": 1780500417.9883285,
+    "seen": 1790862178.382827,
+    "ast_hash": "68e203282fcc1117a9c410c0eb16b521",
+    "semantic_hash": "68e203282fcc1117a9c410c0eb16b521"
+  },
+  "themes/race-theme.ts": {
+    "mtime": 1778600641.8014798,
+    "seen": 1790862178.382827,
+    "ast_hash": "f1662b07a285900c4befb70eb67d0a61",
+    "semantic_hash": "f1662b07a285900c4befb70eb67d0a61"
+  },
+  "themes/tupper-lake-tinman.js": {
+    "mtime": 1778600641.8019993,
+    "seen": 1790862178.382828,
+    "ast_hash": "aa66b4de64126d5ea363101b016c3196",
+    "semantic_hash": "aa66b4de64126d5ea363101b016c3196"
+  },
+  "themes/wild-goose-ringwood.js": {
+    "mtime": 1782488479.2528956,
+    "seen": 1790862178.382828,
+    "ast_hash": "cc7eb7aa3877f2e2378e685dc98f8730",
+    "semantic_hash": "cc7eb7aa3877f2e2378e685dc98f8730"
+  },
+  "themes/wild-goose.js": {
+    "mtime": 1778600641.8024228,
+    "seen": 1790862178.382829,
+    "ast_hash": "6eabf47666874a0362928cecfdf088a2",
+    "semantic_hash": "6eabf47666874a0362928cecfdf088a2"
+  },
+  "ar/ar-shell.html": {
+    "mtime": 1783534825.61594,
+    "seen": 1790862178.382829,
+    "ast_hash": "d37b7e3dd1f95ba6cdca4ed88f75ed43",
+    "semantic_hash": "d37b7e3dd1f95ba6cdca4ed88f75ed43"
+  },
+  "templates/embed-shell.html": {
+    "mtime": 1778976806.9481428,
+    "seen": 1790862178.3828301,
+    "ast_hash": "00315348f8929fab47e79c216546dd16",
+    "semantic_hash": "00315348f8929fab47e79c216546dd16"
+  },
+  "templates/map-view.html": {
+    "mtime": 1775004111.8022444,
+    "seen": 1790862178.3828301,
+    "ast_hash": "2cbfcbaf0d2969509dd6aa3bfe5e1e92",
+    "semantic_hash": "2cbfcbaf0d2969509dd6aa3bfe5e1e92"
+  },
+  "templates/race-shell.html": {
+    "mtime": 1782484136.3033912,
+    "seen": 1790862178.382831,
+    "ast_hash": "c161dd852cc583751deb2132d205e0d5",
+    "semantic_hash": "c161dd852cc583751deb2132d205e0d5"
+  },
+  "templates/shell.html": {
+    "mtime": 1778939699.3465548,
+    "seen": 1790862178.382832,
+    "ast_hash": "85fed4b42d8e725363343fad9a13bb87",
+    "semantic_hash": "85fed4b42d8e725363343fad9a13bb87"
+  },
+  "templates/sim-view.html": {
+    "mtime": 1771358375.2732985,
+    "seen": 1790862178.382832,
+    "ast_hash": "1730cf43be5ba95efd0bff87e1ac221a",
+    "semantic_hash": "1730cf43be5ba95efd0bff87e1ac221a"
+  },
+  "themes/README.md": {
+    "mtime": 1777835474.659752,
+    "seen": 1790862178.382833,
+    "ast_hash": "bb1fe8b71dc66bbf405ac8ae69484589",
+    "semantic_hash": "bb1fe8b71dc66bbf405ac8ae69484589"
+  }
+}
