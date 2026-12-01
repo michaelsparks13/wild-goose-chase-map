@@ -8,7 +8,7 @@
 // download set (7 distances + 3 loops), and the absence of any stale
 // Wawayanda / Tinman copy.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 
 test.describe('Wild Goose @ Ringwood — course map', () => {
   test.beforeEach(async ({ page }) => {

@@ -15,7 +15,7 @@
 //   4. Landscape still shows some cue sheet — a flat 360px map floor is
 //      92% of a phone's landscape viewport.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 import fs from 'fs';
 import path from 'path';
 

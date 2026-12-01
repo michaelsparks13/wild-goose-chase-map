@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 
 test.describe('Weather Intelligence - Wild Goose', () => {
   test.beforeEach(async ({ page }) => {

@@ -122,6 +122,7 @@ function loadSharedJS() {
     'map-layers.js',
     'map-toggles.js',
     'elevation-profile.js',
+    'live-weather.js',
     'weather-ui.js',
     'view-switch.js',
     'sim-engine.js',
@@ -141,6 +142,7 @@ function loadEmbedJS() {
     'map-layers.js',
     'map-toggles.js',
     'elevation-profile.js',
+    'live-weather.js',
     'weather-ui.js',
     'view-switch.js',
     'sim-engine.js',
@@ -149,6 +151,16 @@ function loadEmbedJS() {
     'init.js',
   ];
   return jsFiles.map(f => readFile(path.join(SRC, 'shared', f))).join('\n\n');
+}
+
+// --- Load the weather runtime for skipSharedJs maps ---
+// Those maps don't get the shared bundle, so the weather panel's JS is
+// injected on its own. live-weather.js must precede weather-ui.js (and
+// editorial-runtime.js, which is appended after it).
+function loadWeatherRuntimeJS() {
+  return ['live-weather.js', 'weather-ui.js']
+    .map(f => readFile(path.join(SRC, 'shared', f)))
+    .join('\n\n');
 }
 
 // --- Load templates ---
@@ -523,7 +535,7 @@ function buildMap(slug, templates) {
     ? readFile(path.join(SRC, 'shared', 'pocket-map.js'))
     : '';
   const weatherUiJS = config.skipSharedJs
-    ? readFile(path.join(SRC, 'shared', 'weather-ui.js'))
+    ? loadWeatherRuntimeJS()
     : '';
   // Editorial chrome runtime — countdown, embed-mode detection, cue↔map
   // hover sync, top-bar weather widget. Loaded only when a theme is set.
@@ -685,9 +697,9 @@ function buildEmbed(slug, templates) {
   const fullCSS = cssVars + '\n' + sharedCSS + (overrideCSS ? '\n' + overrideCSS : '');
 
   const configData = config.configDataJs || buildConfigData(config);
-  // For skipSharedJs maps, inject embed-params.js and weather-ui.js alongside the override JS
+  // For skipSharedJs maps, inject embed-params.js and the weather runtime alongside the override JS
   const embedParamsJS = readFile(path.join(SRC, 'shared', 'embed-params.js'));
-  const embedWeatherUiJS = readFile(path.join(SRC, 'shared', 'weather-ui.js'));
+  const embedWeatherUiJS = loadWeatherRuntimeJS();
   let sharedJS, fullJS;
   if (config.skipSharedJs) {
     const overrideJS = config.overrideJs

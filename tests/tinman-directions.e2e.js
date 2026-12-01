@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 
 // E2E coverage for the interactive turn-by-turn feature.
 //
