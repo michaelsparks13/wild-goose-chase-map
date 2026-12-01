@@ -7,7 +7,7 @@
 //       overlay with a compact trigger; checkboxes mirror state with
 //       the existing toggle functions.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 
 test.describe('Top bar collapse — mobile', () => {
   test.beforeEach(async ({ page }) => {

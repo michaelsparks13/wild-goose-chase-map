@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 
 // End-to-end coverage for the Adirondack Marathon & Half Marathon map.
 // Two-distance road race (marathon + its back-half half marathon) around

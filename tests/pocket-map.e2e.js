@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 import { readFileSync, copyFileSync } from 'fs';
 import { resolve } from 'path';
 import { tmpdir } from 'os';

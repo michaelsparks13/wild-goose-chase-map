@@ -10,7 +10,7 @@
 //   • Mobile (375×812) renders the list without horizontal overflow
 //     and items are tappable (≥ 44px tall).
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 
 async function waitForLoopList(page) {
   // The list populates after the map load handler runs selectRace →

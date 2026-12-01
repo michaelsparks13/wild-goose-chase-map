@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 
 // End-to-end coverage for the Pocantico Hills Marathon & Half Marathon
 // map. Multi-distance, single-loop-per-distance (gran-fondo-badlands

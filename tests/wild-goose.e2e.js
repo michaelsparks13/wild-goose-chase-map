@@ -4,7 +4,7 @@
 // builds chip strip, chip click swaps cue list), the single-aid
 // safety card, and the relocated simulator essentials section.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 
 test.describe('Wild Goose Trail Festival — editorial chrome', () => {
   test.beforeEach(async ({ page }) => {

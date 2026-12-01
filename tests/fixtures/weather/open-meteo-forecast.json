@@ -1,0 +1,14 @@
+{
+  "latitude": 41.18,
+  "longitude": -74.43,
+  "timezone": "America/New_York",
+  "current": {
+    "time": "2026-12-01T10:00",
+    "temperature_2m": 48.2,
+    "relative_humidity_2m": 64,
+    "apparent_temperature": 44.9,
+    "weather_code": 2,
+    "wind_speed_10m": 6.8,
+    "wind_direction_10m": 290
+  }
+}

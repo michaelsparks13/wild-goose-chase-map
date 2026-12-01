@@ -5,7 +5,7 @@
 //   3. Run-only scope is plainly stated; no swim/bike chrome
 //   4. Race-branded palette (yellow on black) lands as expected
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/weather.js';
 
 test.describe('Tupper Lake Tinman — athlete-first race page (v2)', () => {
   test.beforeEach(async ({ page }) => {
