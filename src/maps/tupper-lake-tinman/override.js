@@ -1,6 +1,9 @@
 // override.js - Tupper Lake Tinman
 // Standalone JS (shared modules skipped via skipSharedJs)
-// Three run-course distances (Sprint, Olympic, Tinman) sharing the same town start/finish
+// Three race distances (Sprint, Olympic, Tinman), each with a swim, bike and
+// run leg. Every leg is its own entry in LOOPS, keyed by course id
+// ('tinman' for the run, 'tinman-bike', 'tinman-swim'), so the map, cue
+// list and profile helpers below work on a course id for any leg.
 
 // Helper to set HTML on an element. Content here is build-time templates only;
 // no user-supplied input ever flows into setHtml.
@@ -127,17 +130,23 @@ var streetviewOn = false;
 // exit direction — both communicates "this is the road you take" and
 // separates pairs of turns at shared intersections.
 var STREETVIEW_OFFSET_M = 8;
-var loopTurnMarkers = { sprint: [], olympic: [], tinman: [] };
+var bikeAidMarkers = [];
+var swimMarkers = [];
+var loopTurnMarkers = {};
 
 // ─── Interactive directions state ───
-// `currentRaceId` mirrors the race that renderDirections last drew. It's the
-// authoritative source for which step list lives in the DOM.
+// `currentRaceId` is the selected distance and `currentLeg` the selected
+// leg; together they name the course whose step list lives in the DOM
+// (see currentCourseId).
 // `activeStepIdx` is -1 when no step is selected (initial state before
 // renderDirections runs); >=0 when a specific step is highlighted.
 // `zoomToStep` controls whether clicking a step also flies the camera to
 // that step's segment. Persisted across reloads via localStorage.
 var currentRaceId = 'tinman';
+var currentLeg = 'run';
 var activeStepIdx = -1;
+
+function currentCourseId() { return courseIdFor(currentRaceId, currentLeg); }
 var zoomToStep = (function() {
   try {
     var saved = localStorage.getItem('tinman.zoomToStep');
@@ -304,16 +313,16 @@ function distSqPointToSegment(p, a, b) {
   return { d2: (px - cx) * (px - cx) + (py - cy) * (py - cy), t: t };
 }
 
-// SNAPPED_STEP_MILES[raceId][i] = snapped cumulative mile for steps[i].
-// SNAPPED_STEP_COORDS[raceId][i] = the projected [lng,lat] on the route.
+// SNAPPED_STEP_MILES[courseId][i] = snapped cumulative mile for steps[i].
+// SNAPPED_STEP_COORDS[courseId][i] = the projected [lng,lat] on the route.
 // Computed once at script init from DIRECTIONS + loopCoordDistances; the
 // rest of the highlight code reads from these arrays instead of step.mile.
 var SNAPPED_STEP_MILES = {};
 var SNAPPED_STEP_COORDS = {};
 (function precomputeSnappedSteps() {
-  Object.keys(DIRECTIONS || {}).forEach(function(raceId) {
-    var steps = DIRECTIONS[raceId] || [];
-    var loopId = RACES[raceId].loops[0];
+  Object.keys(DIRECTIONS || {}).forEach(function(courseId) {
+    var steps = DIRECTIONS[courseId] || [];
+    var loopId = courseId;
     var coords = LOOPS[loopId].geojson.geometry.coordinates;
     var dists = loopCoordDistances[loopId];
     var totalMi = dists[dists.length - 1];
@@ -380,8 +389,8 @@ var SNAPPED_STEP_COORDS = {};
       pts[i] = winner.point;
       cursorMile = winner.mile;
     }
-    SNAPPED_STEP_MILES[raceId] = miles;
-    SNAPPED_STEP_COORDS[raceId] = pts;
+    SNAPPED_STEP_MILES[courseId] = miles;
+    SNAPPED_STEP_COORDS[courseId] = pts;
   });
 })();
 
@@ -395,13 +404,13 @@ var SNAPPED_STEP_COORDS = {};
 // step→next segment is degenerate. Fall back to the previous-step→this
 // segment so the runner sees the road they were just on. Same for the
 // final 'arrive' step, which shares its location with the U-turn before.
-function stepSegmentCoords(raceId, stepIdx) {
-  var steps = (DIRECTIONS && DIRECTIONS[raceId]) || [];
+function stepSegmentCoords(courseId, stepIdx) {
+  var steps = (DIRECTIONS && DIRECTIONS[courseId]) || [];
   if (stepIdx < 0 || stepIdx >= steps.length) return [];
-  var loopId = RACES[raceId].loops[0];
+  var loopId = courseId;
   var coords = LOOPS[loopId].geojson.geometry.coordinates;
   var dists = loopCoordDistances[loopId];
-  var snapMiles = SNAPPED_STEP_MILES[raceId] || [];
+  var snapMiles = SNAPPED_STEP_MILES[courseId] || [];
   var totalMi = dists[dists.length - 1];
   function snappedAt(i) {
     if (i < 0) return 0;
@@ -483,7 +492,11 @@ function initMap() {
       tileSize: 256, maxzoom: 15, encoding: 'terrarium'
     });
 
-    var loopOrder = ['tinman', 'olympic', 'sprint'];
+    // Run courses are added last so they sit on top where legs overlap near
+    // transition.
+    var loopOrder = Object.keys(LOOPS).sort(function(a, b) {
+      return LEGS.indexOf(LOOPS[a].leg) - LEGS.indexOf(LOOPS[b].leg);
+    });
     for (var li = 0; li < loopOrder.length; li++) {
       var id = loopOrder[li];
       var loop = LOOPS[id];
@@ -528,9 +541,8 @@ function initMap() {
           var t = e.originalEvent && e.originalEvent.target;
           if (t && t.closest && t.closest('.aid-marker, .hq-marker, .mile-marker, .streetview-marker')) return;
           new maplibregl.Popup({ offset: 12 }).setLngLat(e.lngLat).setHTML(
-            '<strong style="color:' + loopObj.color + '">' + loopObj.label + ' Run</strong><br>' +
-            '<span style="color:#666">' + loopObj.run + ' mi run · ' + loopObj.gain + "' gain</span><br>" +
-            '<span style="color:#888;font-size:0.8em">Swim ' + loopObj.swim + ' mi · Bike ' + loopObj.bike + ' mi</span>'
+            '<strong style="color:' + loopObj.color + '">' + loopObj.label + ' ' + LEG_LABELS[loopObj.leg] + '</strong><br>' +
+            '<span style="color:#666">' + courseSummary(loopObj) + '</span>'
           ).addTo(map);
         });
         map.on('mouseenter', loopId, function() { map.getCanvas().style.cursor = 'pointer'; });
@@ -559,6 +571,8 @@ function initMap() {
     // per loop so visibility tracks the loop toggle.
     Object.keys(TURNAROUNDS).forEach(function(loopId) {
       var color = LOOPS[loopId].color;
+      var turnTitle = LOOPS[loopId].label + (LOOPS[loopId].leg === 'run' ? '' : ' ' + LEG_LABELS[LOOPS[loopId].leg]) + ' Turnaround';
+      loopTurnMarkers[loopId] = [];
       TURNAROUNDS[loopId].forEach(function(t) {
         var tEl = document.createElement('div');
         tEl.className = 'turnaround-marker';
@@ -571,7 +585,7 @@ function initMap() {
         var marker = new maplibregl.Marker({ element: tEl })
           .setLngLat([t.lng, t.lat])
           .setPopup(new maplibregl.Popup({ offset: 16 }).setHTML(
-            '<strong style="color:' + color + '">' + LOOPS[loopId].label + ' Turnaround</strong><br>' +
+            '<strong style="color:' + color + '">' + turnTitle + '</strong><br>' +
             '<span style="color:#666">Mile ' + t.mile + ' · reverse direction here</span>'
           ))
           .addTo(map);
@@ -593,6 +607,49 @@ function initMap() {
         ))
         .addTo(map);
       aidMarkers.push({ marker: marker, element: aidEl });
+    });
+
+    // Bike aid stations. Each entry belongs to one race distance, so only
+    // the selected distance's stations show (see syncLegUi).
+    BIKE_AID_STATIONS.forEach(function(station) {
+      var bikeAidEl = document.createElement('div');
+      bikeAidEl.className = 'aid-marker';
+      bikeAidEl.style.display = 'none';
+      setHtml(bikeAidEl, '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="#0F6C8A" stroke="#fff" stroke-width="2"/><text x="14" y="18.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">+</text></svg>');
+      var bikeAidMarker = new maplibregl.Marker({ element: bikeAidEl })
+        .setLngLat([station.lng, station.lat])
+        .setPopup(new maplibregl.Popup({ offset: 15 }).setHTML(
+          '<strong style="color:#0F6C8A">' + station.name + '</strong><br>' +
+          '<span style="color:#666">Mile ' + station.miles.join(' and ') + ' · ' + LOOPS[station.race].label + ' Bike</span><br>' +
+          '<span style="font-size:0.8rem;color:#444">Aid station</span>'
+        ))
+        .addTo(map);
+      bikeAidMarkers.push({ marker: bikeAidMarker, element: bikeAidEl, race: station.race });
+    });
+
+    // Swim start, exit and turn buoys, one set per race distance.
+    Object.keys(SWIM_POINTS).forEach(function(raceId) {
+      var swim = SWIM_POINTS[raceId];
+      var points = [
+        { at: swim.start, cls: 'swim-marker swim-marker--start', glyph: 'S', title: 'Swim Start', note: 'In-water start' },
+        { at: swim.exit, cls: 'swim-marker swim-marker--exit', glyph: 'F', title: 'Swim Finish', note: 'Exit the water and head up to T1' }
+      ].concat(swim.buoys.map(function(b) {
+        return { at: b, cls: 'swim-marker swim-marker--buoy', glyph: '', title: 'Turn Buoy', note: 'Keep on your left · position approximate' };
+      }));
+      points.forEach(function(pt) {
+        var swimEl = document.createElement('div');
+        swimEl.className = pt.cls;
+        swimEl.style.display = 'none';
+        swimEl.textContent = pt.glyph;
+        var swimMarker = new maplibregl.Marker({ element: swimEl })
+          .setLngLat([pt.at.lng, pt.at.lat])
+          .setPopup(new maplibregl.Popup({ offset: 14 }).setHTML(
+            '<strong style="color:#1a1a1a">' + pt.title + '</strong><br>' +
+            '<span style="color:#666">' + pt.note + '</span>'
+          ))
+          .addTo(map);
+        swimMarkers.push({ marker: swimMarker, element: swimEl, race: raceId });
+      });
     });
 
     // Street View markers — placed just past each turn corner along the
@@ -634,6 +691,7 @@ function initMap() {
     // Apply initial visibility per LOOPS[id].visible defaults — by default
     // only Tinman is visible so the headline course leads the map.
     Object.keys(LOOPS).forEach(function(lid) { setLoopVisibility(lid, LOOPS[lid].visible); });
+    syncLegUi();
 
     // Frame the visible course on load. Without this the default zoom/center
     // would crop the northern leg out to N. Little Wolf Pond.
@@ -654,8 +712,9 @@ function initMap() {
 // before maplibre is constructed (or at all, if WebGL is unavailable).
 function initDomOnly() {
   buildCards();
-  drawProfile('tinman');
-  renderDirections('tinman');
+  drawProfile(currentCourseId());
+  renderDirections(currentCourseId());
+  syncLegUi();
   document.querySelectorAll('.race-card').forEach(function(c) {
     c.classList.toggle('active', c.dataset.race === 'tinman');
   });
@@ -688,7 +747,8 @@ function fitVisibleLoopsToView() {
   map.fitBounds([[minLng, minLat], [maxLng, maxLat]], {
     padding: { top: 50, right: 50, bottom: 50, left: 50 },
     duration: 0,
-    maxZoom: 14
+    // The swim is a few hundred yards across; let it fill the frame.
+    maxZoom: currentLeg === 'swim' ? 16.5 : 14
   });
 }
 
@@ -697,17 +757,23 @@ function fitVisibleLoopsToView() {
 // ═══════════════════════════════════════════════════════════
 // Per-race priority-1 mile-marker set. These are the markers visible at
 // default zoom; all other integer miles appear once zoomed past 16.
+// The bike courses are out-and-backs on one road, so their default set is
+// outbound-only: an inbound marker would sit on top of its outbound twin.
 var DEFAULT_MILE_MARKERS = {
   sprint:  [1.5],
   olympic: [2, 4],
-  tinman:  [3, 6, 9, 12]
+  tinman:  [3, 6, 9, 12],
+  'sprint-bike':  [2, 4],
+  'olympic-bike': [4, 8],
+  'tinman-bike':  [5, 10, 15, 20, 25]
 };
 
 function addMileMarkers() {
-  var loopIds = ['tinman', 'olympic', 'sprint'];
+  // The swim is measured in meters and marked by buoys, not mile markers.
+  var loopIds = Object.keys(LOOPS).filter(function(id) { return LOOPS[id].leg !== 'swim'; });
   loopIds.forEach(function(id) {
     var loop = LOOPS[id];
-    var totalMi = loop.run;
+    var totalMi = loop.miles;
     var defaults = DEFAULT_MILE_MARKERS[id] || [];
     // Combine integer miles with the per-race default-visible set, dedupe.
     var milesSet = {};
@@ -763,7 +829,7 @@ function addMileMarkers() {
 // intersection just adds noise.
 // ═══════════════════════════════════════════════════════════
 function addStartArrowLayers() {
-  ['sprint', 'olympic', 'tinman'].forEach(function(id) {
+  Object.keys(LOOPS).forEach(function(id) {
     var sourceId = id + '-start-arrow';
     map.addSource(sourceId, { type: 'geojson', data: buildStartArrowSource(id) });
     map.addLayer({
@@ -823,10 +889,10 @@ function addDirectionsHighlightLayers() {
 
 // Dim the non-active course while a step is highlighted. Reaches into the
 // existing course paint properties rather than introducing new layers, so the
-// dim/restore cycle is symmetric with toggleLoop.
+// dim/restore cycle touches nothing else.
 function setCourseDimmed(dimmed) {
   if (!map) return;
-  var loopIds = ['sprint', 'olympic', 'tinman'];
+  var loopIds = Object.keys(LOOPS);
   // Three layers per loop: casing halo + dark inner + branded-color top.
   var fullOpacity = { '-casing': 0.28, '-dark': 1,    '': 1 };
   var dimOpacity  = { '-casing': 0.14, '-dark': 0.35, '': 0.35 };
@@ -856,7 +922,8 @@ function setCourseDimmed(dimmed) {
 function setActiveStep(idx, opts) {
   opts = opts || {};
   var smooth = opts.smooth !== false;
-  var steps = (DIRECTIONS && DIRECTIONS[currentRaceId]) || [];
+  var courseId = currentCourseId();
+  var steps = (DIRECTIONS && DIRECTIONS[courseId]) || [];
   if (!steps.length) {
     activeStepIdx = -1;
     syncListActiveDom(-1, opts);
@@ -881,13 +948,11 @@ function setActiveStep(idx, opts) {
   // handler. Outside of that handler we silently no-op.
   if (!map || !map.getSource('dir-active-segment')) return;
 
-  var step = steps[idx];
-  var segCoords = stepSegmentCoords(currentRaceId, idx);
+  var segCoords = stepSegmentCoords(courseId, idx);
   map.getSource('dir-active-segment').setData({
     type: 'Feature', properties: {},
     geometry: { type: 'LineString', coordinates: segCoords }
   });
-
 
   setCourseDimmed(true);
 
@@ -902,7 +967,7 @@ function setActiveStep(idx, opts) {
     map.fitBounds([[minLng, minLat], [maxLng, maxLat]], {
       padding: { top: 80, right: 60, bottom: 80, left: 60 },
       duration: smooth ? 600 : 0,
-      maxZoom: 16
+      maxZoom: currentLeg === 'swim' ? 17 : 16
     });
   }
 }
@@ -937,16 +1002,7 @@ function setZoomToStep(checked) {
 // ═══════════════════════════════════════════════════════════
 // LOOP TOGGLES
 // ═══════════════════════════════════════════════════════════
-function toggleLoop(id) {
-  var loop = LOOPS[id];
-  loop.visible = !loop.visible;
-  document.querySelector('[data-loop="' + id + '"]').classList.toggle('active', loop.visible);
-  setLoopVisibility(id, loop.visible);
-  fitVisibleLoopsToView();
-  drawProfileFromVisible();
-}
-
-// Centralize layer visibility so toggleLoop and selectRace stay in sync.
+// One place that shows or hides every layer and marker belonging to a course.
 function setLoopVisibility(id, visible) {
   if (!map || !map.getLayer(id)) return;
   var v = visible ? 'visible' : 'none';
@@ -966,39 +1022,103 @@ function setLoopVisibility(id, visible) {
 function drawProfileFromVisible() {
   var active = Object.keys(LOOPS).filter(function(id) { return LOOPS[id].visible; });
   if (!active.length) {
-    getEl('profileTitle').textContent = 'Elevation Profile';
-    setHtml(getEl('profileStats'), '');
-    var canvas = getEl('profileCanvas');
-    if (canvas) {
-      var ctx = canvas.getContext('2d');
-      var rect = canvas.getBoundingClientRect();
-      var dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
+    clearProfile('Elevation Profile');
     return;
   }
-  var longest = active.reduce(function(a, b) { return LOOPS[a].run >= LOOPS[b].run ? a : b; });
+  var longest = active.reduce(function(a, b) { return LOOPS[a].miles >= LOOPS[b].miles ? a : b; });
   drawProfile(longest);
 }
 
+// One-line distance summary for a course: "55.6 mi · 2,951' gain" for the
+// bike and run, "1.2 mi · 2 laps" for the swim.
+function courseSummary(loop) {
+  if (loop.leg === 'swim') return loop.distLabel + ' · ' + loop.laps + (loop.laps === 1 ? ' lap' : ' laps');
+  return loop.distLabel + ' · ' + Math.round(loop.gain).toLocaleString() + "' gain";
+}
+
+// Show exactly one course (the selected distance + leg) on the map, in the
+// cue list and in the elevation profile.
+function showCurrentCourse() {
+  var courseId = currentCourseId();
+  for (var id in LOOPS) {
+    var show = (id === courseId);
+    LOOPS[id].visible = show;
+    var legacyToggle = document.querySelector('[data-loop="' + id + '"]');
+    if (legacyToggle) legacyToggle.classList.toggle('active', show);
+    setLoopVisibility(id, show);
+  }
+  syncLegUi();
+  fitVisibleLoopsToView();
+  drawProfile(courseId);
+  // renderDirections rebuilds the step list and re-anchors activeStepIdx to 0.
+  renderDirections(courseId);
+}
+
+// Keep every leg-dependent control in step with currentLeg / currentRaceId:
+// the leg tabs, per-distance labels, the start badge, and the markers that
+// only apply to one leg.
+var START_BADGE = { swim: 'SWIM START', bike: 'BIKE START', run: 'RUN START' };
+var LEG_NOTES = {
+  swim: 'Traced from the race layout diagram. Buoy positions are approximate.',
+  bike: 'Out-and-back on open roads. No Street View on the bike leg.',
+  run: ''
+};
+function syncLegUi() {
+  document.querySelectorAll('.dir-leg-tab').forEach(function(t) {
+    var on = t.dataset.leg === currentLeg;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.dir-race-tab').forEach(function(t) {
+    var mi = t.querySelector('.dir-race-mi');
+    if (mi) mi.textContent = LOOPS[courseIdFor(t.dataset.race, currentLeg)].distLabel;
+  });
+  var badge = document.querySelector('.hq-badge .text');
+  if (badge) badge.textContent = START_BADGE[currentLeg];
+  var note = getEl('dirLegNote');
+  if (note) {
+    note.textContent = LEG_NOTES[currentLeg];
+    note.hidden = !LEG_NOTES[currentLeg];
+  }
+  var profileSub = getEl('profileSubLabel');
+  if (profileSub) profileSub.textContent = LEG_LABELS[currentLeg] + ' leg';
+
+  // Street View panoramas exist for the run only.
+  var svBtn = getEl('streetviewBtn');
+  if (svBtn) svBtn.hidden = currentLeg !== 'run';
+  if (currentLeg !== 'run' && streetviewOn) toggleStreetview();
+  // The swim has no aid stations.
+  var aidBtn = getEl('aidBtn');
+  if (aidBtn) aidBtn.hidden = currentLeg === 'swim';
+  syncAidMarkers();
+
+  swimMarkers.forEach(function(m) {
+    m.element.style.display = (currentLeg === 'swim' && m.race === currentRaceId) ? 'flex' : 'none';
+  });
+}
+
+function syncAidMarkers() {
+  aidMarkers.forEach(function(a) {
+    a.element.style.display = (aidOn && currentLeg === 'run') ? 'block' : 'none';
+  });
+  bikeAidMarkers.forEach(function(a) {
+    a.element.style.display = (aidOn && currentLeg === 'bike' && a.race === currentRaceId) ? 'block' : 'none';
+  });
+}
+
+function selectLeg(leg) {
+  if (LEGS.indexOf(leg) < 0) return;
+  currentLeg = leg;
+  activeStepIdx = -1;
+  showCurrentCourse();
+}
+
 function selectRace(raceId) {
-  var race = RACES[raceId];
   currentRaceId = raceId;
   // Switching races feels like a fresh study session — drop any prior step
   // selection so the user starts at step 1 of the new course every time.
   activeStepIdx = -1;
-  for (var id in LOOPS) {
-    var show = (race.loops.indexOf(id) >= 0);
-    LOOPS[id].visible = show;
-    document.querySelector('[data-loop="' + id + '"]').classList.toggle('active', show);
-    setLoopVisibility(id, show);
-  }
-  fitVisibleLoopsToView();
-  drawProfile(raceId);
-  // renderDirections rebuilds the step list and re-anchors activeStepIdx to 0.
-  renderDirections(raceId);
+  showCurrentCourse();
   document.querySelectorAll('.race-card').forEach(function(c) { c.classList.toggle('active', c.dataset.race === raceId); });
   // Sync the in-panel race tabs (the primary, in-context switcher).
   document.querySelectorAll('.dir-race-tab').forEach(function(t) {
@@ -1024,9 +1144,26 @@ function buildCards() {
   setHtml(getEl('raceCards'), html);
 }
 
-function drawProfile(raceId) {
-  var race = RACES[raceId];
-  drawCombined(race.loops, race.name + ' Run');
+function drawProfile(courseId) {
+  var loop = LOOPS[courseId];
+  var title = loop.label + ' ' + LEG_LABELS[loop.leg];
+  if (!loop.profile) {
+    clearProfile(title + ' · open water, no elevation profile');
+    return;
+  }
+  drawCombined([courseId], title);
+}
+
+function clearProfile(title) {
+  getEl('profileTitle').textContent = title;
+  setHtml(getEl('profileStats'), '');
+  var canvas = getEl('profileCanvas');
+  if (!canvas) return;
+  var rect = canvas.getBoundingClientRect();
+  var dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1063,18 +1200,27 @@ function formatStepDistance(distMi) {
   return ft + ' ft';
 }
 
-function renderDirections(raceId) {
-  var steps = (typeof DIRECTIONS !== 'undefined' && DIRECTIONS[raceId]) || [];
-  var race = RACES[raceId];
-  currentRaceId = raceId;
+// Swim cues read in meters, the unit the race publishes the swim in.
+function formatSwimMeters(distMi) {
+  return (Math.round(distMi * 1609.344 / 10) * 10).toLocaleString() + ' m';
+}
+
+function renderDirections(courseId) {
+  var steps = (typeof DIRECTIONS !== 'undefined' && DIRECTIONS[courseId]) || [];
+  var loop = LOOPS[courseId];
+  var isSwim = loop.leg === 'swim';
   var labelEl = getEl('directionsRaceLabel');
-  if (labelEl) labelEl.textContent = race.name + ' Run · ' + race.miles + ' mi';
+  if (labelEl) {
+    labelEl.textContent = loop.label + ' ' + LEG_LABELS[loop.leg] + ' · ' + loop.distLabel +
+      (loop.laps > 1 ? ' · ' + loop.laps + ' laps' : '');
+  }
   var countEl = getEl('directionsCount');
   if (countEl) countEl.textContent = steps.length + ' steps';
   var listEl = getEl('directionsList');
   if (!listEl) return;
-  var color = LOOPS[race.loops[0]].color;
-  var snapMiles = SNAPPED_STEP_MILES[raceId] || [];
+  listEl.classList.toggle('is-swim', isSwim);
+  var color = loop.color;
+  var snapMiles = SNAPPED_STEP_MILES[courseId] || [];
   var html = '';
   for (var i = 0; i < steps.length; i++) {
     var s = steps[i];
@@ -1088,10 +1234,10 @@ function renderDirections(raceId) {
     var legMi = (nextSnap != null) ? Math.max(0, nextSnap - displayMile) : 0;
     html += '<li class="dir-step" data-step-idx="' + i + '" tabindex="0" role="button" ' +
       'aria-label="Step ' + (i + 1) + ': ' + s.instruction.replace(/"/g, '&quot;') + '">' +
-      '<span class="dir-mile">' + displayMile.toFixed(1) + '</span>' +
+      '<span class="dir-mile">' + (isSwim ? formatSwimMeters(displayMile) : displayMile.toFixed(1)) + '</span>' +
       '<span class="dir-icon" style="color:' + color + '">' + maneuverIcon(s.type, s.modifier) + '</span>' +
       '<span class="dir-text"><span class="dir-instr">' + s.instruction + '</span>' +
-        (legMi > 0 ? '<span class="dir-dist">' + formatStepDistance(legMi) + '</span>' : '') +
+        (legMi > 0 ? '<span class="dir-dist">' + (isSwim ? formatSwimMeters(legMi) : formatStepDistance(legMi)) + '</span>' : '') +
       '</span>' +
     '</li>';
   }
@@ -1223,12 +1369,13 @@ function drawCombined(loopSeq, title) {
   // only draw when the active step belongs to the loop currently shown — this
   // sidesteps the case where a Sprint-step active index is somehow held while
   // the Tinman profile is on screen.
-  if (activeStepIdx >= 0 && DIRECTIONS && DIRECTIONS[currentRaceId]) {
-    var activeStep = DIRECTIONS[currentRaceId][activeStepIdx];
-    if (activeStep && loopSeq.indexOf(RACES[currentRaceId].loops[0]) >= 0) {
+  var activeCourseId = currentCourseId();
+  if (activeStepIdx >= 0 && DIRECTIONS && DIRECTIONS[activeCourseId]) {
+    var activeStep = DIRECTIONS[activeCourseId][activeStepIdx];
+    if (activeStep && loopSeq.indexOf(activeCourseId) >= 0) {
       // Use the snapped mile (matches the segment + pin), not the OSRM
       // step.mile which can be offset by miles from the rendered route.
-      var snapMiles = SNAPPED_STEP_MILES[currentRaceId];
+      var snapMiles = SNAPPED_STEP_MILES[activeCourseId];
       var activeMile = (snapMiles && snapMiles[activeStepIdx] != null)
         ? snapMiles[activeStepIdx]
         : activeStep.mile;
@@ -1271,7 +1418,7 @@ function drawCombined(loopSeq, title) {
 function toggleAid() {
   aidOn = !aidOn;
   getEl('aidBtn').classList.toggle('active', aidOn);
-  aidMarkers.forEach(function(a) { a.element.style.display = aidOn ? 'block' : 'none'; });
+  syncAidMarkers();
 }
 
 function toggleStreetview() {

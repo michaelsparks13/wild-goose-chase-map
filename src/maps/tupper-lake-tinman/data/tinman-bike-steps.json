@@ -1,0 +1,137 @@
+[
+  {
+    "n": 1,
+    "instruction": "Leave T1 and head north on Demars Boulevard",
+    "name": "Demars Boulevard",
+    "type": "depart",
+    "modifier": null,
+    "mile": 0,
+    "distMi": 0.94,
+    "location": [
+      -74.46396,
+      44.2307
+    ],
+    "bearingAfter": 359,
+    "bearingBefore": 0
+  },
+  {
+    "n": 2,
+    "instruction": "Continue onto Main Street",
+    "name": "Main Street",
+    "type": "continue",
+    "modifier": "straight",
+    "mile": 0.94,
+    "distMi": 1.01,
+    "location": [
+      -74.477563,
+      44.238613
+    ],
+    "bearingAfter": 329,
+    "bearingBefore": 329
+  },
+  {
+    "n": 3,
+    "instruction": "Continue onto State Route 3",
+    "name": "State Route 3",
+    "type": "continue",
+    "modifier": "straight",
+    "mile": 1.96,
+    "distMi": 14.76,
+    "location": [
+      -74.494096,
+      44.246514
+    ],
+    "bearingAfter": 293,
+    "bearingBefore": 294
+  },
+  {
+    "n": 4,
+    "instruction": "Stay on State Route 3 at Sevey's Corner (NY-56 junction)",
+    "name": "State Route 3",
+    "type": "continue",
+    "modifier": "straight",
+    "mile": 16.72,
+    "distMi": 11.13,
+    "location": [
+      -74.7207,
+      44.29249
+    ],
+    "bearingAfter": 259,
+    "bearingBefore": 267
+  },
+  {
+    "n": 5,
+    "instruction": "Make a U-turn at the Tinman turnaround on State Route 3",
+    "name": "State Route 3",
+    "type": "continue",
+    "modifier": "uturn",
+    "mile": 27.86,
+    "distMi": 11.13,
+    "location": [
+      -74.8712,
+      44.19709
+    ],
+    "bearingAfter": 44,
+    "bearingBefore": 224
+  },
+  {
+    "n": 6,
+    "instruction": "Stay on State Route 3 at Sevey's Corner (NY-56 junction)",
+    "name": "State Route 3",
+    "type": "continue",
+    "modifier": "straight",
+    "mile": 38.99,
+    "distMi": 14.81,
+    "location": [
+      -74.7207,
+      44.29249
+    ],
+    "bearingAfter": 87,
+    "bearingBefore": 79
+  },
+  {
+    "n": 7,
+    "instruction": "Continue onto Main Street",
+    "name": "Main Street",
+    "type": "continue",
+    "modifier": "straight",
+    "mile": 53.8,
+    "distMi": 1.01,
+    "location": [
+      -74.493172,
+      44.246218
+    ],
+    "bearingAfter": 114,
+    "bearingBefore": 114
+  },
+  {
+    "n": 8,
+    "instruction": "Continue onto Demars Boulevard",
+    "name": "Demars Boulevard",
+    "type": "continue",
+    "modifier": "straight",
+    "mile": 54.81,
+    "distMi": 0.82,
+    "location": [
+      -74.4771,
+      44.23807
+    ],
+    "bearingAfter": 145,
+    "bearingBefore": 149
+  },
+  {
+    "n": 9,
+    "instruction": "Arrive at T2 and rack your bike",
+    "name": null,
+    "type": "arrive",
+    "modifier": null,
+    "mile": 55.63,
+    "distMi": 0,
+    "location": [
+      -74.46413,
+      44.23178
+    ],
+    "bearingAfter": 0,
+    "bearingBefore": 158
+  }
+]

@@ -104,11 +104,11 @@ describe('Tinman branding and content', () => {
     expect(html).toContain('Little Wolf');
   });
 
-  it('relabels the start marker as RUN START (v2 run-only scope)', () => {
-    // The map's HQ badge shows the athlete-facing label
+  it('labels the start badge RUN START on load (run is the default leg)', () => {
+    // The map's HQ badge shows the athlete-facing label; syncLegUi swaps it
+    // when the Swim or Bike leg is selected.
     expect(html).toContain('>RUN START<');
     expect(html).not.toContain('BIKE FINISH / RUN START');
-    expect(html).not.toContain('Swim Start');
   });
 });
 
@@ -184,8 +184,8 @@ describe('Tinman directional arrows + turn-by-turn', () => {
   });
 
   it('renderDirections is called when a race is selected', () => {
-    expect(html).toContain('renderDirections(raceId)');
-    expect(html).toContain("renderDirections('tinman')"); // initial render
+    expect(html).toContain('renderDirections(courseId)');
+    expect(html).toContain('renderDirections(currentCourseId())'); // initial render
   });
 
   it('step JSON files match the expected schema', () => {
@@ -441,7 +441,12 @@ describe('Tinman interactive directions', () => {
     expect(sel).toBeGreaterThan(0);
     const block = html.substr(sel, 1200);
     expect(block).toContain('activeStepIdx = -1');
-    expect(block).toContain('renderDirections(raceId)');
+    // selectRace delegates to showCurrentCourse, which redraws the cue list
+    // for the selected distance + leg.
+    expect(block).toContain('showCurrentCourse()');
+    const show = html.indexOf('function showCurrentCourse');
+    expect(show).toBeGreaterThan(0);
+    expect(html.substr(show, 1200)).toContain('renderDirections(courseId)');
   });
 
   it('renderDirections resets active step to 0 every render', () => {
@@ -449,7 +454,6 @@ describe('Tinman interactive directions', () => {
     expect(idx).toBeGreaterThan(0);
     const block = html.substr(idx, 5000);
     expect(block).toContain('setActiveStep(0,');
-    expect(block).toContain('currentRaceId = raceId');
   });
 
   it('does not register click handlers on per-intersection arrow layers', () => {
@@ -463,7 +467,7 @@ describe('Tinman interactive directions', () => {
   it('elevation profile draws the active-mile vertical marker', () => {
     expect(html).toContain('activeStepIdx >= 0');
     expect(html).toContain("ctx.setLineDash([3, 3])");
-    expect(html).toContain("loopSeq.indexOf(RACES[currentRaceId].loops[0])");
+    expect(html).toContain("loopSeq.indexOf(activeCourseId)");
   });
 
   it('CSS defines active-step styling and the zoom-to-step checkbox', () => {
@@ -495,7 +499,7 @@ describe('Tinman directions–route alignment', () => {
     const idx = html.indexOf('function stepSegmentCoords');
     expect(idx).toBeGreaterThan(0);
     const block = html.substr(idx, 1500);
-    expect(block).toContain('SNAPPED_STEP_MILES[raceId]');
+    expect(block).toContain('SNAPPED_STEP_MILES[courseId]');
   });
 
   it('SNAPPED_STEP_COORDS is consumed by the start-arrow renderer', () => {
@@ -510,7 +514,7 @@ describe('Tinman directions–route alignment', () => {
     const idx = html.indexOf('Active-step marker');
     expect(idx).toBeGreaterThan(0);
     const block = html.substr(idx, 2000);
-    expect(block).toContain('SNAPPED_STEP_MILES[currentRaceId]');
+    expect(block).toContain('SNAPPED_STEP_MILES[activeCourseId]');
     expect(block).toContain('var activeMile');
   });
 

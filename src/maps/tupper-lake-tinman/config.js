@@ -19,6 +19,53 @@ const olympicTurns = loadJSON('data/olympic-turnarounds.json');
 const tinmanTurns = loadJSON('data/tinman-turnarounds.json');
 const aidStationsRaw = loadJSON('data/aid-stations.json');
 const streetviewTurns = loadJSON('data/streetview.json');
+
+// Swim and bike legs. Bike data comes from the official Strava route exports
+// (scripts/build-tinman-bike.js); the swim is traced from the race layout
+// diagram (scripts/build-tinman-swim.js).
+const RACE_IDS = ['sprint', 'olympic', 'tinman'];
+const bikeSummary = loadJSON('data/bike-summary.json');
+const swimPoints = loadJSON('data/swim-points.json');
+const bikeAidRaw = loadJSON('data/bike-aid-stations.json');
+
+// Distances as the race publishes them. Geometry is measured from the route
+// files, so the bike's on-map mileage can differ from these by a few tenths.
+const BIKE_DIST_LABEL = { sprint: '12.4 mi', olympic: '24.8 mi', tinman: '56 mi' };
+const SWIM_DIST_LABEL = { sprint: '750 m', olympic: '1,500 m', tinman: '1.2 mi' };
+
+const legCourses = {};
+const legSteps = {};
+const legTurns = {};
+RACE_IDS.forEach(race => {
+  legCourses[race + '-bike'] = {
+    leg: 'bike', race,
+    miles: bikeSummary[race].miles,
+    gain: bikeSummary[race].gain,
+    distLabel: BIKE_DIST_LABEL[race],
+    laps: 1,
+    geojson: loadJSON('data/' + race + '-bike.geojson'),
+    profile: loadJSON('data/' + race + '-bike-profile.json'),
+  };
+  legCourses[race + '-swim'] = {
+    leg: 'swim', race,
+    miles: swimPoints[race].meters / 1609.344,
+    gain: 0,
+    distLabel: SWIM_DIST_LABEL[race],
+    laps: swimPoints[race].laps,
+    geojson: loadJSON('data/' + race + '-swim.geojson'),
+    profile: null,
+  };
+  legSteps[race + '-bike'] = loadJSON('data/' + race + '-bike-steps.json');
+  legSteps[race + '-swim'] = loadJSON('data/' + race + '-swim-steps.json');
+  legTurns[race + '-bike'] = loadJSON('data/' + race + '-bike-turnarounds.json');
+  legTurns[race + '-swim'] = [];
+});
+
+// One marker per station per race; `miles` lists every pass on that race.
+const BIKE_AID_STATIONS = bikeAidRaw.flatMap(a =>
+  Object.keys(a.passes).map(race => ({ name: a.name, race, miles: a.passes[race], lng: a.lng, lat: a.lat }))
+);
+
 const weatherData = fs.existsSync(path.join(__dirname, 'data/weather.json'))
   ? loadJSON('data/weather.json') : null;
 
@@ -36,10 +83,16 @@ const AID_STATIONS = aidStationsRaw.flatMap(a =>
 
 const configDataJs = `
 var LOOPS = {
-  sprint:  { color: '#F5C518', label: 'Sprint',  abbr: 'S', miles: 3.1,  gain: 193, geojson: null, profile: null, visible: false, swim: 0.5,  bike: 12.6, run: 3.1 },
-  olympic: { color: '#2E7D32', label: 'Olympic', abbr: 'O', miles: 6.2,  gain: 218, geojson: null, profile: null, visible: false, swim: 0.93, bike: 26,   run: 6.2 },
-  tinman:  { color: '#C8102E', label: 'Tinman',  abbr: 'T', miles: 13.1, gain: 407, geojson: null, profile: null, visible: true,  swim: 1.2,  bike: 56,   run: 13.1 }
+  sprint:  { color: '#F5C518', label: 'Sprint',  abbr: 'S', miles: 3.1,  gain: 193, geojson: null, profile: null, visible: false, leg: 'run', race: 'sprint',  distLabel: '3.1 mi',  laps: 1, swim: 0.47, bike: 12.4, run: 3.1 },
+  olympic: { color: '#2E7D32', label: 'Olympic', abbr: 'O', miles: 6.2,  gain: 218, geojson: null, profile: null, visible: false, leg: 'run', race: 'olympic', distLabel: '6.2 mi',  laps: 1, swim: 0.93, bike: 24.8, run: 6.2 },
+  tinman:  { color: '#C8102E', label: 'Tinman',  abbr: 'T', miles: 13.1, gain: 407, geojson: null, profile: null, visible: true,  leg: 'run', race: 'tinman',  distLabel: '13.1 mi', laps: 1, swim: 1.2,  bike: 56,   run: 13.1 }
 };
+
+// A course is one leg of one race distance. The run keeps the bare race id
+// ('tinman'); the swim and bike are '<race>-swim' and '<race>-bike'.
+var LEGS = ['swim', 'bike', 'run'];
+var LEG_LABELS = { swim: 'Swim', bike: 'Bike', run: 'Run' };
+function courseIdFor(raceId, leg) { return leg === 'run' ? raceId : raceId + '-' + leg; }
 
 var RACES = {
   sprint:  { name: 'Sprint',  miles: 3.1,  hours: 0.5,  loops: ['sprint']  },
@@ -81,6 +134,21 @@ LOOPS.sprint.profile  = sprintData.profile;
 LOOPS.olympic.profile = olympicData.profile;
 LOOPS.tinman.profile  = tinmanData.profile;
 
+// Swim and bike courses take their color and label from their race distance.
+var LEG_COURSES = ${JSON.stringify(legCourses)};
+Object.keys(LEG_COURSES).forEach(function(id) {
+  var c = LEG_COURSES[id];
+  var base = LOOPS[c.race];
+  LOOPS[id] = {
+    color: base.color, label: base.label, abbr: base.abbr,
+    leg: c.leg, race: c.race, miles: c.miles, gain: c.gain, distLabel: c.distLabel, laps: c.laps,
+    geojsonAll: c.geojson, geojson: flattenFeatures(c.geojson), profile: c.profile, visible: false
+  };
+});
+
+var BIKE_AID_STATIONS = ${JSON.stringify(BIKE_AID_STATIONS)};
+var SWIM_POINTS = ${JSON.stringify(swimPoints)};
+
 var AID_STATIONS = ${JSON.stringify(AID_STATIONS)};
 
 var DIRECTIONS = {
@@ -88,17 +156,19 @@ var DIRECTIONS = {
   olympic: ${JSON.stringify(olympicSteps)},
   tinman:  ${JSON.stringify(tinmanSteps)}
 };
+Object.assign(DIRECTIONS, ${JSON.stringify(legSteps)});
 
 var TURNAROUNDS = {
   sprint:  ${JSON.stringify(sprintTurns)},
   olympic: ${JSON.stringify(olympicTurns)},
   tinman:  ${JSON.stringify(tinmanTurns)}
 };
+Object.assign(TURNAROUNDS, ${JSON.stringify(legTurns)});
 
 // Pre-compute cumulative distances for each loop's coordinates
 var loopCoordDistances = {};
 (function() {
-  var loopIds = ['sprint', 'olympic', 'tinman'];
+  var loopIds = Object.keys(LOOPS);
   for (var li = 0; li < loopIds.length; li++) {
     var id = loopIds[li];
     var coords = LOOPS[id].geojson.geometry.coordinates;
@@ -126,7 +196,7 @@ const tinmanTheme = require('../../themes/tupper-lake-tinman.js');
 module.exports = {
   slug: 'tupper-lake-tinman',
   theme: tinmanTheme,
-  title: 'Tupper Lake Tinman — Run Course Map · False Summit Studio',
+  title: 'Tupper Lake Tinman — Swim, Bike & Run Course Map · False Summit Studio',
   raceName: 'TUPPER LAKE TINMAN',
   themeColor: tinmanTheme.palette.paper,
   // build.js wires Google Fonts from theme.type.googleFontsHref when a theme is set.
@@ -183,6 +253,11 @@ module.exports = {
   </div>
 
   <section class="directions-section expanded" id="directionsSection">
+    <nav class="dir-leg-tabs" role="tablist" aria-label="Choose race leg">
+      <button type="button" class="dir-leg-tab" data-leg="swim" role="tab" aria-selected="false" onclick="selectLeg('swim')">Swim</button>
+      <button type="button" class="dir-leg-tab" data-leg="bike" role="tab" aria-selected="false" onclick="selectLeg('bike')">Bike</button>
+      <button type="button" class="dir-leg-tab active" data-leg="run" role="tab" aria-selected="true" onclick="selectLeg('run')">Run</button>
+    </nav>
     <nav class="dir-race-tabs" role="tablist" aria-label="Choose race distance">
       <button type="button" class="dir-race-tab" data-race="sprint" role="tab" aria-selected="false" onclick="selectRace('sprint')">
         <span class="dir-race-dot" style="background:#F5C518"></span>
@@ -212,6 +287,7 @@ module.exports = {
         <span>Zoom to step</span>
       </label>
     </div>
+    <p class="dir-leg-note" id="dirLegNote" hidden></p>
     <ol class="directions-list" id="directionsList"></ol>
   </section>
 
@@ -354,7 +430,7 @@ module.exports = {
   trailsData: { type: 'FeatureCollection', features: [] },
 
   startCoords: [-74.46478, 44.22999],
-  startLabel: 'Run Start — Tinman Beach (T2 in real life; this map is run-only)',
+  startLabel: 'Transition — Tinman Beach (swim exit, bike start, run start)',
   finishCoords: null,
   finishLabel: null,
 
