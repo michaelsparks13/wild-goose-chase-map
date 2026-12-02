@@ -1,0 +1,62 @@
+[
+  {
+    "n": 1,
+    "instruction": "In-water start. Swim out from shore with the buoys on your left",
+    "name": null,
+    "type": "depart",
+    "modifier": null,
+    "mile": 0,
+    "distMi": 0.174,
+    "location": [
+      -74.465034,
+      44.230988
+    ],
+    "bearingAfter": 282,
+    "bearingBefore": 0
+  },
+  {
+    "n": 2,
+    "instruction": "Turn left at the first buoy",
+    "name": null,
+    "type": "turn",
+    "modifier": "left",
+    "mile": 0.174,
+    "distMi": 0.114,
+    "location": [
+      -74.468551,
+      44.231506
+    ],
+    "bearingAfter": 179,
+    "bearingBefore": 282
+  },
+  {
+    "n": 3,
+    "instruction": "Turn left at the second buoy and swim back toward shore",
+    "name": null,
+    "type": "turn",
+    "modifier": "left",
+    "mile": 0.288,
+    "distMi": 0.178,
+    "location": [
+      -74.468521,
+      44.229807
+    ],
+    "bearingAfter": 72,
+    "bearingBefore": 179
+  },
+  {
+    "n": 4,
+    "instruction": "Exit the water and head up to T1",
+    "name": null,
+    "type": "arrive",
+    "modifier": null,
+    "mile": 0.466,
+    "distMi": 0,
+    "location": [
+      -74.465034,
+      44.230623
+    ],
+    "bearingAfter": 0,
+    "bearingBefore": 72
+  }
+]

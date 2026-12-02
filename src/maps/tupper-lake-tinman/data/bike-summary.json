@@ -1,0 +1,14 @@
+{
+  "sprint": {
+    "miles": 12.4,
+    "gain": 619
+  },
+  "olympic": {
+    "miles": 24.77,
+    "gain": 1563
+  },
+  "tinman": {
+    "miles": 55.63,
+    "gain": 2951
+  }
+}

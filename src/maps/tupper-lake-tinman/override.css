@@ -35,6 +35,7 @@
 }
 .trail-btn:active { transform: scale(0.96); }
 .trail-btn.active { background: var(--primary); color: var(--text); font-weight: 600; }
+.trail-btn[hidden] { display: none; }
 
 /* ═══ CONTROLS ═══ */
 .controls {
@@ -96,6 +97,69 @@
   background: var(--bg-card);
   border-top: 1px solid var(--border);
 }
+
+/* ─── Leg switcher (Swim / Bike / Run) ───
+   Sits above the race-distance tabs: pick the leg first, then the distance.
+   Styled as a filled segmented control so it reads as a different kind of
+   choice from the underlined distance tabs beneath it. */
+.dir-leg-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 8px 8px 0;
+  background: var(--bg-card);
+}
+.dir-leg-tab {
+  padding: 8px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--heading-family);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.dir-leg-tab:hover { color: var(--text); background: var(--bg-alt); }
+.dir-leg-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.dir-leg-tab.active {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #f6f1e7;
+}
+.dir-leg-note {
+  margin: 0;
+  padding: 6px 12px 8px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.dir-leg-note[hidden] { display: none; }
+/* Swim cues are in meters ("1,930 m"), wider than a mile figure. */
+.directions-list.is-swim .dir-step { grid-template-columns: 62px 28px 1fr; }
+
+/* ─── Swim markers: start, exit and turn buoys ─── */
+.swim-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  color: #fff;
+  font-family: var(--heading-family);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.swim-marker--start { width: 24px; height: 24px; background: #2E7D32; }
+.swim-marker--exit  { width: 24px; height: 24px; background: #C8102E; }
+.swim-marker--buoy  { width: 16px; height: 16px; background: #D6249F; }
 
 /* ─── Race-distance tabs (in-panel switcher) ───
    The primary entrypoint for switching which race's directions you see.

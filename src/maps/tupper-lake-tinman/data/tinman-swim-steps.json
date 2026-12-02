@@ -1,0 +1,137 @@
+[
+  {
+    "n": 1,
+    "instruction": "In-water start. Swim out from shore with the buoys on your left",
+    "name": null,
+    "type": "depart",
+    "modifier": null,
+    "mile": 0,
+    "distMi": 0.177,
+    "location": [
+      -74.465034,
+      44.230988
+    ],
+    "bearingAfter": 282,
+    "bearingBefore": 0
+  },
+  {
+    "n": 2,
+    "instruction": "Turn left at the first buoy (lap 1)",
+    "name": null,
+    "type": "turn",
+    "modifier": "left",
+    "mile": 0.177,
+    "distMi": 0.131,
+    "location": [
+      -74.468551,
+      44.231506
+    ],
+    "bearingAfter": 241,
+    "bearingBefore": 282
+  },
+  {
+    "n": 3,
+    "instruction": "Turn left at the second buoy (lap 1)",
+    "name": null,
+    "type": "turn",
+    "modifier": "left",
+    "mile": 0.308,
+    "distMi": 0.129,
+    "location": [
+      -74.470892,
+      44.23059
+    ],
+    "bearingAfter": 115,
+    "bearingBefore": 241
+  },
+  {
+    "n": 4,
+    "instruction": "Turn left at the third buoy and swim back toward shore (lap 1)",
+    "name": null,
+    "type": "turn",
+    "modifier": "left",
+    "mile": 0.437,
+    "distMi": 0.164,
+    "location": [
+      -74.468521,
+      44.229807
+    ],
+    "bearingAfter": 65,
+    "bearingBefore": 115
+  },
+  {
+    "n": 5,
+    "instruction": "Turn at the lap buoy and start lap 2 of 2",
+    "name": null,
+    "type": "turn",
+    "modifier": "sharp left",
+    "mile": 0.601,
+    "distMi": 0.158,
+    "location": [
+      -74.465492,
+      44.2308
+    ],
+    "bearingAfter": 288,
+    "bearingBefore": 65
+  },
+  {
+    "n": 6,
+    "instruction": "Turn left at the first buoy (lap 2)",
+    "name": null,
+    "type": "turn",
+    "modifier": "left",
+    "mile": 0.759,
+    "distMi": 0.131,
+    "location": [
+      -74.468551,
+      44.231506
+    ],
+    "bearingAfter": 241,
+    "bearingBefore": 288
+  },
+  {
+    "n": 7,
+    "instruction": "Turn left at the second buoy (lap 2)",
+    "name": null,
+    "type": "turn",
+    "modifier": "left",
+    "mile": 0.891,
+    "distMi": 0.129,
+    "location": [
+      -74.470892,
+      44.23059
+    ],
+    "bearingAfter": 115,
+    "bearingBefore": 241
+  },
+  {
+    "n": 8,
+    "instruction": "Turn left at the third buoy and swim back toward shore (lap 2)",
+    "name": null,
+    "type": "turn",
+    "modifier": "left",
+    "mile": 1.019,
+    "distMi": 0.181,
+    "location": [
+      -74.468521,
+      44.229807
+    ],
+    "bearingAfter": 72,
+    "bearingBefore": 115
+  },
+  {
+    "n": 9,
+    "instruction": "Exit the water and head up to T1",
+    "name": null,
+    "type": "arrive",
+    "modifier": null,
+    "mile": 1.2,
+    "distMi": 0,
+    "location": [
+      -74.465034,
+      44.230623
+    ],
+    "bearingAfter": 0,
+    "bearingBefore": 72
+  }
+]

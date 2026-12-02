@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Thirsty Moose",
+    "lng": -74.63744,
+    "lat": 44.28545,
+    "passes": {
+      "olympic": [
+        12.4
+      ],
+      "tinman": [
+        12.4,
+        43.3
+      ]
+    }
+  },
+  {
+    "name": "Cranberry Lake",
+    "lng": -74.8712,
+    "lat": 44.19709,
+    "passes": {
+      "tinman": [
+        27.9
+      ]
+    }
+  }
+]

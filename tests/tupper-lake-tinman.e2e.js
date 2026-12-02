@@ -2,7 +2,7 @@
 // Verifies the four operational fixes from the v2 brief:
 //   1. The map dominates the page above the fold (≥ 60vh tall, visible)
 //   2. The cue sheet is co-visible with the map (split view, sticky map)
-//   3. Run-only scope is plainly stated; no swim/bike chrome
+//   3. The run is the default leg; swim and bike sit behind the leg switcher
 //   4. Race-branded palette (yellow on black) lands as expected
 
 import { test, expect } from './fixtures/weather.js';
@@ -77,7 +77,7 @@ test.describe('Tupper Lake Tinman — athlete-first race page (v2)', () => {
     await expect(raceMark).toHaveAttribute('href', /tupperlaketinman/);
   });
 
-  test('no swim/bike chrome — disciplines triptych is gone, scope is run-only', async ({ page }) => {
+  test('disciplines triptych is gone and the page opens on the run leg', async ({ page }) => {
     await expect(page.locator('.disciplines')).toHaveCount(0);
     await expect(page.locator('text=Tinman swim')).toHaveCount(0);
     await expect(page.locator('text=Tinman bike')).toHaveCount(0);

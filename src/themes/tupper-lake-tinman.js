@@ -1,9 +1,9 @@
-// tupper-lake-tinman.js — RaceTheme for the run-course pages of the
+// tupper-lake-tinman.js — RaceTheme for the course pages of the
 // Tupper Lake Tinman, Olympic, and Sprint triathlons. June 27, 2026.
 //
-// Mirrors RaceTheme in ./race-theme.ts. Run-only scope: this page does
-// NOT map the swim or bike legs. References to swim/bike timing exist
-// only as honest context so athletes know what they're looking at.
+// Mirrors RaceTheme in ./race-theme.ts. The map covers all three legs via
+// the Swim / Bike / Run switcher. The essentials below (aid table, run-start
+// windows, simulator) still describe the run leg only.
 //
 // Palette is extracted from the Tinman's actual brand identity (yellow
 // on black on cream, sampled from the host site's logo and
@@ -55,7 +55,7 @@ module.exports = {
 
   raceFormat: {
     discipline: 'triathlon',
-    hasSwim: true,           // race has a swim, but it is NOT mapped here
+    hasSwim: true,           // swim and bike are mapped; essentials stay run-only
     hasTransitions: true,    // honest run-start windows, not single gun time
     defaultDistanceId: 'tinman',
     distances: [
@@ -73,6 +73,11 @@ module.exports = {
       'A flat village circuit with under 410 ft of run-leg gain — mostly paved roads between Raquette Pond and Little Wolf Pond.',
     surface: ['paved village streets', 'lakeside out-and-back', 'short shaded sections through Tupper Lake'],
     weatherStation: 'KSLK', // Saranac Lake Adirondack Regional, ~10mi NE
+  },
+
+  editorialCopy: {
+    profileSub: 'Run leg',
+    daySub: 'Run-leg timing only. Swim and bike courses are on the map above; their timing is on the host race site.',
   },
 
   raceDay: {
