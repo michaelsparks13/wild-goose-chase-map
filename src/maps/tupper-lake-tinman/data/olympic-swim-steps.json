@@ -6,12 +6,12 @@
     "type": "depart",
     "modifier": null,
     "mile": 0,
-    "distMi": 0.181,
+    "distMi": 0.171,
     "location": [
-      -74.465034,
-      44.230988
+      -74.465134,
+      44.230473
     ],
-    "bearingAfter": 282,
+    "bearingAfter": 280,
     "bearingBefore": 0
   },
   {
@@ -20,14 +20,14 @@
     "name": null,
     "type": "turn",
     "modifier": "left",
-    "mile": 0.181,
-    "distMi": 0.119,
+    "mile": 0.171,
+    "distMi": 0.127,
     "location": [
-      -74.468551,
-      44.231506
+      -74.467768,
+      44.230816
     ],
     "bearingAfter": 179,
-    "bearingBefore": 282
+    "bearingBefore": 280
   },
   {
     "n": 3,
@@ -35,13 +35,13 @@
     "name": null,
     "type": "turn",
     "modifier": "left",
-    "mile": 0.299,
-    "distMi": 0.168,
+    "mile": 0.298,
+    "distMi": 0.17,
     "location": [
-      -74.468521,
-      44.229807
+      -74.46772,
+      44.229386
     ],
-    "bearingAfter": 65,
+    "bearingAfter": 64,
     "bearingBefore": 179
   },
   {
@@ -50,14 +50,14 @@
     "name": null,
     "type": "turn",
     "modifier": "sharp left",
-    "mile": 0.467,
-    "distMi": 0.162,
+    "mile": 0.469,
+    "distMi": 0.164,
     "location": [
-      -74.465492,
-      44.2308
+      -74.46533,
+      44.230234
     ],
     "bearingAfter": 288,
-    "bearingBefore": 65
+    "bearingBefore": 64
   },
   {
     "n": 5,
@@ -65,11 +65,11 @@
     "name": null,
     "type": "turn",
     "modifier": "left",
-    "mile": 0.629,
-    "distMi": 0.119,
+    "mile": 0.633,
+    "distMi": 0.127,
     "location": [
-      -74.468551,
-      44.231506
+      -74.467768,
+      44.230816
     ],
     "bearingAfter": 179,
     "bearingBefore": 288
@@ -80,13 +80,13 @@
     "name": null,
     "type": "turn",
     "modifier": "left",
-    "mile": 0.747,
-    "distMi": 0.185,
+    "mile": 0.76,
+    "distMi": 0.172,
     "location": [
-      -74.468521,
-      44.229807
+      -74.46772,
+      44.229386
     ],
-    "bearingAfter": 72,
+    "bearingAfter": 73,
     "bearingBefore": 179
   },
   {
@@ -98,10 +98,10 @@
     "mile": 0.932,
     "distMi": 0,
     "location": [
-      -74.465034,
-      44.230623
+      -74.46514,
+      44.229947
     ],
     "bearingAfter": 0,
-    "bearingBefore": 72
+    "bearingBefore": 73
   }
 ]

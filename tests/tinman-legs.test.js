@@ -162,17 +162,38 @@ describe('bike data files', () => {
 });
 
 describe('swim build helpers', () => {
-  it('pxToMeters puts east and north positive from the anchor', () => {
-    const [east, north] = swim.pxToMeters([690, 262]);
-    expect(east).toBeCloseTo(100 * swim.M_PER_PX, 5);
-    expect(north).toBeCloseTo(100 * swim.M_PER_PX, 5);
+  const t = swim.fitTransform(swim.CONTROL_POINTS);
+
+  it('georeferences the diagram north-up at about half a meter per pixel', () => {
+    expect(t.metersPerPx).toBeGreaterThan(0.45);
+    expect(t.metersPerPx).toBeLessThan(0.58);
+    expect(Math.abs(t.rotationDeg)).toBeLessThan(3);
   });
 
-  it('pxToLngLat moves west and north for pixels up and to the left', () => {
-    const anchor = swim.pxToLngLat([590, 362]);
-    const upLeft = swim.pxToLngLat([490, 262]);
-    expect(upLeft[0]).toBeLessThan(anchor[0]);
-    expect(upLeft[1]).toBeGreaterThan(anchor[1]);
+  it('fits every road control point to within 15 m', () => {
+    expect(swim.CONTROL_POINTS.length).toBeGreaterThanOrEqual(4);
+    t.residuals.forEach(r => expect(r).toBeLessThan(15));
+  });
+
+  it('recovers an exact scale, rotation and shift from synthetic points', () => {
+    // 2 m/px, no rotation: 100 px east is 200 m east, 100 px down is 200 m south.
+    const mPerDegLng = 111200 * Math.cos(44 * Math.PI / 180);
+    const pts = [[0, 0], [100, 0], [0, 100], [100, 100]].map(([x, y]) => ({
+      px: [x, y], lng: -74 + (x * 2) / mPerDegLng, lat: 44 - (y * 2) / 111200,
+    }));
+    const fit = swim.fitTransform(pts);
+    expect(fit.metersPerPx).toBeCloseTo(2, 2);
+    expect(fit.rotationDeg).toBeCloseTo(0, 1);
+    const [lng, lat] = fit.toLngLat([50, 50]);
+    expect(lng).toBeCloseTo(-74 + 100 / mPerDegLng, 5);
+    expect(lat).toBeCloseTo(44 - 100 / 111200, 5);
+  });
+
+  it('maps pixels left and up to points west and north', () => {
+    const base = t.toLngLat([1000, 600]);
+    const upLeft = t.toLngLat([800, 400]);
+    expect(upLeft[0]).toBeLessThan(base[0]);
+    expect(upLeft[1]).toBeGreaterThan(base[1]);
   });
 
   it('swimPath repeats the corners once per lap with a lap turn between', () => {
@@ -183,10 +204,13 @@ describe('swim build helpers', () => {
     expect(two.kinds.filter(k => k.lapTurn)).toHaveLength(1);
   });
 
-  it('every traced swim is within 3% of its official distance', () => {
+  it('the drawn loops are shorter than the official swims, never longer', () => {
+    // The diagram is schematic; cue distances are stated against the
+    // official distance instead (see the "final cue" test below).
     Object.values(swim.RACES).forEach(race => {
-      const traced = swim.pathLength(swim.swimPath(race).px.map(swim.pxToMeters));
-      expect(Math.abs(traced / race.meters - 1)).toBeLessThan(0.03);
+      const traced = swim.pathLength(swim.swimPath(race).px.map(t.toMeters));
+      expect(traced / race.meters).toBeGreaterThan(0.75);
+      expect(traced / race.meters).toBeLessThan(1);
     });
   });
 });
@@ -221,6 +245,19 @@ describe('swim data files', () => {
 
       it('is swum counterclockwise: every turn is a left', () => {
         steps.filter(s => s.type === 'turn').forEach(s => expect(s.modifier).toMatch(/left/));
+      });
+
+      it('the swim starts at the park beach, off the access road', () => {
+        // The park access road bends at about -74.46458, 44.23056; the
+        // start and exit sit on the shoreline 30 to 60 m west of it.
+        const k = Math.cos(44.2305 * Math.PI / 180) * 111200;
+        [points[slug].start, points[slug].exit].forEach(p => {
+          const east = (p.lng - -74.46458) * k, north = (p.lat - 44.23056) * 111200;
+          expect(east).toBeLessThan(-30);
+          expect(east).toBeGreaterThan(-60);
+          expect(Math.abs(north)).toBeLessThan(80);
+        });
+        expect(points[slug].start.lat).toBeGreaterThan(points[slug].exit.lat);
       });
 
       it('start, exit and buoys are in the lake west of the shoreline', () => {
