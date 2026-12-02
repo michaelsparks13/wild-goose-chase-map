@@ -3,21 +3,23 @@
 
 // Build the Tupper Lake Tinman swim-leg data.
 //
-// The race publishes the swim only as a schematic layout image
+// The race publishes the swim only as a layout diagram
 // (tupperlaketinman.com/s/SWIM-Layout.jpg), so the loops here are traced
 // from that image, not surveyed. Buoy positions are approximate and the
 // map labels them that way.
 //
-// Method: turn points and buoys are read off the image in pixels and placed
-// on the ground from the shoreline anchor with north up. The diagram's own
-// scale bar draws the loops about 25% short of their stated distances, so
-// one scale (M_PER_PX) is used instead, chosen so all three traced swims
-// land within 3% of the official distance. Cue distances are then stated
-// against the official distance.
+// Method:
+//   1. Georeference the diagram. Four road features that appear in both the
+//      diagram and OpenStreetMap (CONTROL_POINTS) give a least-squares
+//      similarity transform from image pixels to the ground.
+//   2. Trace each course along its drawn line: the start, every corner, the
+//      lap turn and the exit, in pixels of the diagram scaled to 1600 px wide.
+//   3. Push the result through the transform.
 //
-// All three swims share the two inner turn buoys; the long course adds the
-// far buoy. The diagram draws the long-course line outside the others only
-// so the two can be told apart.
+// The diagram draws the loops shorter than their stated distances (the
+// sprint loop measures about 600 m on the ground, not 750 m), so the line on
+// the map is the diagram's shape and cue distances are stated against the
+// official distance instead.
 //
 // Outputs into src/maps/tupper-lake-tinman/data/:
 //   {slug}-swim.geojson      one LineString covering every lap, in swim order
@@ -31,19 +33,25 @@ const path = require('path');
 
 const DATA_DIR = path.join(__dirname, '..', 'src', 'maps', 'tupper-lake-tinman', 'data');
 const M_PER_MI = 1609.344;
+const M_PER_DEG_LAT = 111200;
 
-// Shoreline midpoint between the start and exit at Tupper Lake Municipal
-// Park, and the pixel it corresponds to in the 800x600 layout image.
-const ANCHOR = { lng: -74.46485, lat: 44.2308, px: [590, 362] };
-const M_PER_PX = 1.22;
+// Image pixel (diagram at 1600 px wide) -> OSM coordinate of the same feature.
+const CONTROL_POINTS = [
+  { name: 'Santa Clara Ave at Demars Blvd',   px: [1215, 205], lng: -74.46436, lat: 44.2323 },
+  { name: 'Park access road at Demars Blvd',  px: [1330, 562], lng: -74.46377, lat: 44.23073 },
+  { name: 'Park access road bend',            px: [1180, 575], lng: -74.46458, lat: 44.23056 },
+  { name: 'West end of Ohio Street',          px: [630, 250],  lng: -74.4682,  lat: 44.23214 },
+];
 
-// Pixel coordinates read from the layout image.
+// Traced from the diagram, in the same 1600 px frame. Start and exit are
+// where the course lines meet the start/finish discs, just off the beach.
 const PX = {
-  start: [578, 345],
-  exit: [578, 378],
-  lapTurn: [548, 362],
-  medium: { corners: [[348, 298], [350, 452]], buoys: [[365, 318], [375, 435]] },
-  big: { corners: [[348, 298], [195, 381], [350, 452]], buoys: [[365, 318], [210, 381], [375, 435]] },
+  start: [1105, 606],
+  exit: [1105, 720],
+  lapTurn: [1075, 658],
+  lapBuoy: [1048, 658],
+  medium: { corners: [[695, 535], [705, 845]], buoys: [[728, 569], [749, 804]] },
+  big: { corners: [[705, 490], [372, 697], [745, 882]], buoys: [[728, 569], [419, 696], [749, 804]] },
 };
 
 const RACES = {
@@ -52,16 +60,44 @@ const RACES = {
   tinman:  { loop: 'big',    laps: 2, meters: 1.2 * M_PER_MI },
 };
 
-// Pixel -> meters east / north of the anchor.
-function pxToMeters(px) {
-  return [(px[0] - ANCHOR.px[0]) * M_PER_PX, (ANCHOR.px[1] - px[1]) * M_PER_PX];
-}
-
-function pxToLngLat(px) {
-  const m = pxToMeters(px);
-  const lat = ANCHOR.lat + m[1] / 110540;
-  const lng = ANCHOR.lng + m[0] / (111320 * Math.cos(ANCHOR.lat * Math.PI / 180));
-  return [+lng.toFixed(6), +lat.toFixed(6)];
+// Least-squares similarity transform (uniform scale + rotation + shift)
+// from image pixels to meters east/north of the control points' centroid.
+function fitTransform(points) {
+  const n = points.length;
+  const lat0 = points.reduce((s, p) => s + p.lat, 0) / n;
+  const lng0 = points.reduce((s, p) => s + p.lng, 0) / n;
+  const mPerDegLng = M_PER_DEG_LAT * Math.cos(lat0 * Math.PI / 180);
+  // Image y grows downward; flip it so both frames are x east, y north.
+  const img = points.map(p => [p.px[0], -p.px[1]]);
+  const gnd = points.map(p => [(p.lng - lng0) * mPerDegLng, (p.lat - lat0) * M_PER_DEG_LAT]);
+  const mean = arr => [arr.reduce((s, q) => s + q[0], 0) / n, arr.reduce((s, q) => s + q[1], 0) / n];
+  const ci = mean(img), cg = mean(gnd);
+  let num1 = 0, num2 = 0, den = 0;
+  for (let i = 0; i < n; i++) {
+    const u = img[i][0] - ci[0], v = img[i][1] - ci[1];
+    const x = gnd[i][0] - cg[0], y = gnd[i][1] - cg[1];
+    num1 += u * x + v * y;
+    num2 += u * y - v * x;
+    den += u * u + v * v;
+  }
+  const a = num1 / den, b = num2 / den;
+  const toMeters = px => {
+    const u = px[0] - ci[0], v = -px[1] - ci[1];
+    return [a * u - b * v + cg[0], b * u + a * v + cg[1]];
+  };
+  const toLngLat = px => {
+    const m = toMeters(px);
+    return [+(lng0 + m[0] / mPerDegLng).toFixed(6), +(lat0 + m[1] / M_PER_DEG_LAT).toFixed(6)];
+  };
+  const residuals = points.map((p, i) => {
+    const m = toMeters(p.px);
+    return Math.hypot(m[0] - gnd[i][0], m[1] - gnd[i][1]);
+  });
+  return {
+    toMeters, toLngLat, residuals,
+    metersPerPx: Math.hypot(a, b),
+    rotationDeg: Math.atan2(b, a) * 180 / Math.PI,
+  };
 }
 
 function pathLength(points) {
@@ -95,14 +131,14 @@ function swimPath(race) {
 
 function ordinal(n) { return ['first', 'second', 'third'][n - 1]; }
 
-function buildRace(slug) {
+function buildRace(slug, transform) {
   const race = RACES[slug];
   const { px, kinds } = swimPath(race);
-  const meters = px.map(pxToMeters);
+  const meters = px.map(transform.toMeters);
   const tracedMeters = pathLength(meters);
   // Stretch cue distances so the last cue lands on the official distance.
   const toOfficial = race.meters / tracedMeters;
-  const coords = px.map(pxToLngLat);
+  const coords = px.map(transform.toLngLat);
   const cornerCount = PX[race.loop].corners.length;
 
   const cumMi = [0];
@@ -141,7 +177,7 @@ function buildRace(slug) {
     type: 'FeatureCollection',
     features: [{
       type: 'Feature',
-      properties: { name: slug + '-swim', laps: race.laps, meters: Math.round(race.meters), source: 'traced from race layout image' },
+      properties: { name: slug + '-swim', laps: race.laps, meters: Math.round(race.meters), source: 'traced from race layout diagram' },
       geometry: { type: 'LineString', coordinates: coords },
     }],
   };
@@ -149,25 +185,28 @@ function buildRace(slug) {
   fs.writeFileSync(path.join(DATA_DIR, slug + '-swim.geojson'), JSON.stringify(geojson));
   fs.writeFileSync(path.join(DATA_DIR, slug + '-swim-steps.json'), JSON.stringify(steps, null, 2));
 
-  const toPoint = p => { const c = pxToLngLat(p); return { lng: c[0], lat: c[1] }; };
-  console.log(slug + ': official ' + Math.round(race.meters) + ' m, traced ' + Math.round(tracedMeters) + ' m (' +
-    ((tracedMeters / race.meters - 1) * 100).toFixed(1) + '%), ' + race.laps + ' lap(s), ' + steps.length + ' cues');
+  const toPoint = p => { const c = transform.toLngLat(p); return { lng: c[0], lat: c[1] }; };
+  console.log(slug + ': official ' + Math.round(race.meters) + ' m, diagram ' + Math.round(tracedMeters) + ' m, ' +
+    race.laps + ' lap(s), ' + steps.length + ' cues');
   return {
     laps: race.laps,
     meters: Math.round(race.meters),
     miles: +(race.meters / M_PER_MI).toFixed(2),
     start: toPoint(PX.start),
     exit: toPoint(PX.exit),
-    buoys: PX[race.loop].buoys.map(toPoint).concat(race.laps > 1 ? [toPoint(PX.lapTurn)] : []),
+    buoys: PX[race.loop].buoys.concat(race.laps > 1 ? [PX.lapBuoy] : []).map(toPoint),
   };
 }
 
 function main() {
+  const transform = fitTransform(CONTROL_POINTS);
+  console.log('georeference: ' + transform.metersPerPx.toFixed(3) + ' m/px, rotation ' + transform.rotationDeg.toFixed(1) +
+    ' deg, residuals ' + transform.residuals.map(r => r.toFixed(1)).join(' / ') + ' m');
   const points = {};
-  Object.keys(RACES).forEach(slug => { points[slug] = buildRace(slug); });
+  Object.keys(RACES).forEach(slug => { points[slug] = buildRace(slug, transform); });
   fs.writeFileSync(path.join(DATA_DIR, 'swim-points.json'), JSON.stringify(points, null, 2));
 }
 
 if (require.main === module) main();
 
-module.exports = { pxToMeters, pxToLngLat, pathLength, swimPath, RACES, PX, M_PER_PX };
+module.exports = { fitTransform, pathLength, swimPath, RACES, PX, CONTROL_POINTS };

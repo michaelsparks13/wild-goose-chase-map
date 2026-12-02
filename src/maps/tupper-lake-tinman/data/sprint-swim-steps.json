@@ -6,12 +6,12 @@
     "type": "depart",
     "modifier": null,
     "mile": 0,
-    "distMi": 0.174,
+    "distMi": 0.169,
     "location": [
-      -74.465034,
-      44.230988
+      -74.465134,
+      44.230473
     ],
-    "bearingAfter": 282,
+    "bearingAfter": 280,
     "bearingBefore": 0
   },
   {
@@ -20,14 +20,14 @@
     "name": null,
     "type": "turn",
     "modifier": "left",
-    "mile": 0.174,
-    "distMi": 0.114,
+    "mile": 0.169,
+    "distMi": 0.126,
     "location": [
-      -74.468551,
-      44.231506
+      -74.467768,
+      44.230816
     ],
     "bearingAfter": 179,
-    "bearingBefore": 282
+    "bearingBefore": 280
   },
   {
     "n": 3,
@@ -35,13 +35,13 @@
     "name": null,
     "type": "turn",
     "modifier": "left",
-    "mile": 0.288,
-    "distMi": 0.178,
+    "mile": 0.296,
+    "distMi": 0.171,
     "location": [
-      -74.468521,
-      44.229807
+      -74.46772,
+      44.229386
     ],
-    "bearingAfter": 72,
+    "bearingAfter": 73,
     "bearingBefore": 179
   },
   {
@@ -53,10 +53,10 @@
     "mile": 0.466,
     "distMi": 0,
     "location": [
-      -74.465034,
-      44.230623
+      -74.46514,
+      44.229947
     ],
     "bearingAfter": 0,
-    "bearingBefore": 72
+    "bearingBefore": 73
   }
 ]
