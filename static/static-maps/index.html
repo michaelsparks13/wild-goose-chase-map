@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Maps - False Summit Studio</title>
+<meta name="description" content="Print-ready course maps for trail and road races, designed to match each race: runner-facing course maps and a race director's planning sheet.">
+<link rel="canonical" href="https://falsesummitstudio.com/static-maps/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="False Summit Studio">
+<meta property="og:title" content="Static Maps - False Summit Studio">
+<meta property="og:description" content="Print-ready course maps, designed to match each race.">
+<meta property="og:url" content="https://falsesummitstudio.com/static-maps/">
+<meta property="og:image" content="https://falsesummitstudio.com/static-maps/img/wild-goose-display.jpg">
+<meta property="og:image:width" content="1035">
+<meta property="og:image:height" content="2000">
+<meta property="og:image:alt" content="Wild Goose Trail Festival course map with three colored loops around Wawayanda Lake.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Static Maps - False Summit Studio">
+<meta name="twitter:description" content="Print-ready course maps, designed to match each race.">
+<meta name="twitter:image" content="https://falsesummitstudio.com/static-maps/img/wild-goose-display.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a0f;
+  --bg-card: #111119;
+  --text: #ffffff;
+  --text-soft: rgba(255, 255, 255, 0.68);
+  --text-muted: #8889;
+  --accent: #ff6b35;
+  --accent-soft: rgba(255, 107, 53, 0.12);
+  --rule: #1a1a25;
+  --nav-height: 72px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/*
+ * ── NAV (matches the landing page) ──
+ * One deliberate difference: the landing page fades the nav to transparent
+ * over its dark hero photo, but here white map prints scroll underneath and
+ * would wash the links out, so the nav keeps a solid backing.
+ */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 15, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+nav .logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  color: var(--text);
+}
+nav .logo span { color: var(--accent); }
+nav .links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+nav .links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+nav .links a:hover,
+nav .links a[aria-current="page"] { color: var(--text); }
+
+/* ── PAGE ── */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.intro {
+  padding: 160px 0 72px;
+  border-bottom: 1px solid var(--rule);
+}
+.intro h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.intro p {
+  font-size: 1.15rem;
+  color: var(--text-soft);
+  max-width: 34ch;
+}
+
+/* ── MAPS ── */
+.map {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  gap: 56px;
+  padding: 72px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: var(--nav-height);
+}
+
+.map-caption {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  align-self: start;
+}
+.map-caption h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.map-location {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin-bottom: 20px;
+}
+.map-about {
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin-bottom: 24px;
+}
+.map-full {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.map-full:hover { text-decoration-thickness: 2px; }
+
+/* Landscape sheets are dense and wide: give them the full width, caption above. */
+.map--wide { grid-template-columns: 1fr; gap: 32px; }
+.map--wide .map-caption { position: static; max-width: 60ch; }
+
+/*
+ * The plate is the "wall" a print hangs on. The image box is full width with
+ * its height taken from the width/height attributes, so every map reserves its
+ * space before it loads and anchor links don't drift as images above them
+ * arrive. Portrait maps are capped at 1.5 viewports; object-fit keeps the map
+ * at its true proportions inside the capped box, centered on the plate.
+ */
+.map-plate {
+  background: var(--bg-card);
+  border-radius: 6px;
+  padding: clamp(12px, 2.5vw, 32px);
+}
+.map-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 150vh;
+  object-fit: contain;
+}
+
+/* ── CALL TO ACTION ── */
+.cta {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cta h2 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.cta p {
+  color: var(--text-soft);
+  margin-bottom: 32px;
+  max-width: 44ch;
+}
+.cta-email {
+  display: inline-block;
+  font-size: 1.1rem;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 18px 32px;
+  border: 1px solid rgba(255, 107, 53, 0.25);
+  border-radius: 12px;
+  transition: background 0.25s, border-color 0.25s;
+}
+.cta-email:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.copyright {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .map {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 56px 0;
+  }
+  .map-caption { position: static; }
+}
+
+@media (max-width: 768px) {
+  :root { --nav-height: 60px; }
+  nav { padding: 16px 20px; }
+  nav .links { gap: 20px; }
+  .page { padding: 0 20px; }
+  .intro { padding: 120px 0 48px; }
+  .cta { padding: 72px 0; }
+  .cta-email { font-size: 1rem; padding: 16px 24px; }
+}
+
+/* Phones: the logo and four links can't share one row, so the links drop to a
+   second row rather than break "Static Maps" over two lines. */
+@media (max-width: 480px) {
+  :root { --nav-height: 96px; }
+  nav { flex-wrap: wrap; row-gap: 6px; }
+  nav .logo, nav .links a { white-space: nowrap; }
+  nav .links { width: 100%; }
+  .intro { padding-top: 144px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">False Summit<span>.</span></a>
+  <ul class="links">
+    <li><a href="/#maps">Maps</a></li>
+    <li><a href="/static-maps/" aria-current="page">Static Maps</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="page">
+  <header class="intro">
+    <h1>Static maps</h1>
+    <p>Print-ready course maps, designed to match each race.</p>
+  </header>
+
+  <section class="map" id="wild-goose" aria-labelledby="wild-goose-title">
+    <div class="map-caption">
+      <h2 id="wild-goose-title">Wild Goose Trail Festival</h2>
+      <p class="map-location">Wawayanda State Park, New Jersey</p>
+      <p class="map-about">For runners: all three loops on shaded relief, with trail names, direction arrows and an elevation profile for each loop.</p>
+      <a class="map-full" href="/static-maps/img/wild-goose-full.jpg">View full size</a>
+    </div>
+    <div class="map-plate">
+      <img src="/static-maps/img/wild-goose-display.jpg" width="1035" height="2000" fetchpriority="high"
+        alt="Wild Goose Trail Festival course map: pink 7.75-mile, blue 6-mile and black-and-white 4.75-mile loops around Wawayanda Lake on shaded relief, with an elevation profile for each loop below the map.">
+    </div>
+  </section>
+
+  <section class="map" id="big-bear-south" aria-labelledby="big-bear-south-title">
+    <div class="map-caption">
+      <h2 id="big-bear-south-title">Big Bear Squatch South</h2>
+      <p class="map-location">Harriman State Park, New York</p>
+      <p class="map-about">For runners: the half marathon and 10K routes, with mile markers, aid stations and both elevation profiles.</p>
+      <a class="map-full" href="/static-maps/img/big-bear-south-full.jpg">View full size</a>
+    </div>
+    <div class="map-plate">
+      <img src="/static-maps/img/big-bear-south-display.jpg" width="1025" height="2000" loading="lazy"
+        alt="Big Bear Squatch South course map: the blue half marathon and red 10K routes through Harriman State Park, with mile markers, the Victory and Johnsontown Road aid stations, and both elevation profiles below the map.">
+    </div>
+  </section>
+
+  <section class="map map--wide" id="pocantico-rd" aria-labelledby="pocantico-rd-title">
+    <div class="map-caption">
+      <h2 id="pocantico-rd-title">Pocantico Hills</h2>
+      <p class="map-location">Rockefeller State Park Preserve, New York</p>
+      <p class="map-about">For the race director, not runners: both routes with 64 numbered turns, the cue sheet, aid stations with cutoffs and race-day logistics on one 36 × 24 inch sheet.</p>
+      <a class="map-full" href="/static-maps/img/pocantico-rd-full.jpg">View full size</a>
+    </div>
+    <div class="map-plate">
+      <img src="/static-maps/img/pocantico-rd-display.jpg" width="2000" height="1333" loading="lazy"
+        alt="Pocantico Hills race director map: red marathon and gold half marathon routes through Rockefeller State Park Preserve with 64 numbered turns, beside an aid station table with cutoffs, a turn-by-turn cue sheet and both elevation profiles.">
+    </div>
+  </section>
+</main>
+
+<footer class="page">
+  <div class="cta">
+    <h2>Want one for your race?</h2>
+    <p>Send the race name, the date and where it runs, and we'll take it from there.</p>
+    <a class="cta-email" href="mailto:michael@falsesummitstudio.com">michael@falsesummitstudio.com</a>
+  </div>
+  <p class="copyright">&copy; 2026 False Summit Studio</p>
+</footer>
+
+</body>
+</html>
